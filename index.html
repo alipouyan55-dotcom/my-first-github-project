@@ -1,234 +1,353 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My AI Journey</title>
- <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      text-align: center;
-      padding: 70px 20px;
-    }
-    .card {
-      max-width: 600px;
-      margin: auto;
-      padding: 35px;
-      background: #1e293b;
-      border-radius: 18px;
-    }
-    h1 { color: #38bdf8; }
-    p { line-height: 1.8; }
- /* AI STUDIO - EMERALD & BURGUNDY DESIGN */
-
-body {
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090D12">
+<title>AI Studio | Creative Intelligence</title>
+<style>
+:root {
+  --bg:#090D12;
+  --panel:#111A19;
+  --emerald:#087F5B;
+  --neon:#50D6A2;
+  --burgundy:#641F3B;
+  --rose:#B85C7E;
+  --white:#F4F7F5;
+  --muted:#9BAAA5;
+  --border:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
   background:
-    radial-gradient(ellipse at 10% 10%, #12382c 0%, transparent 35%),
-    radial-gradient(ellipse at 90% 35%, #3b1428 0%, transparent 32%),
-    #090d12;
-  color: #f4fff9;
+   radial-gradient(ellipse at 10% 10%,#087f5b40,transparent 35%),
+   radial-gradient(ellipse at 90% 35%,#641f3b40,transparent 38%);
 }
-
-header {
-  background: rgba(9, 13, 18, 0.82);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(80, 214, 162, .2);
-  position: sticky;
-  top: 0;
-  z-index: 20;
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1120px,90%);margin:auto}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#090d12d9;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
 }
-
-.logo {
-  color: #50d6a2;
-  letter-spacing: 2px;
-  text-shadow: 0 0 18px rgba(80,214,162,.4);
+.nav{
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
 }
-
-.nav-links a {
-  transition: color .3s ease;
+.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--neon)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:14px;color:#c2cec9}
+.nav-links a:hover{color:var(--neon)}
+.lang{
+  border:1px solid var(--border);background:#17211f;
+  color:white;padding:9px 15px;border-radius:30px;
 }
-
-.nav-links a:hover {
-  color: #50d6a2;
+.hero{
+  min-height:660px;display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:50px;padding:90px 0;
 }
-
-.language {
-  background: linear-gradient(135deg, #087f5b, #641f3b);
-  color: white;
-  border: 1px solid #50d6a2;
+.eyebrow{
+  color:var(--neon);font-size:12px;
+  letter-spacing:3px;text-transform:uppercase;
 }
-
-.hero {
-  position: relative;
-  overflow: hidden;
-  padding: 120px 0 110px;
-  background:
-    radial-gradient(circle at 50% 45%,
-    rgba(8,127,91,.19), transparent 48%);
+h1{
+  font-size:clamp(42px,6vw,76px);
+  line-height:1.12;margin:22px 0;
+  letter-spacing:-3px;
 }
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(80,214,162,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(80,214,162,.045) 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: linear-gradient(to bottom, black, transparent);
+.gradient{
+  background:linear-gradient(100deg,var(--neon),#d4fff0 45%,var(--rose));
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
 }
-
-.hero .container {
-  position: relative;
-  z-index: 1;
+.hero p{color:var(--muted);max-width:540px;font-size:17px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{
+  display:inline-block;padding:13px 23px;border-radius:10px;
+  font-weight:bold;border:1px solid var(--border);
+  transition:.25s;
 }
-
-.tag {
-  color: #70e8b6;
-  background: rgba(8,127,91,.14);
-  border: 1px solid rgba(80,214,162,.4);
-  box-shadow: 0 0 25px rgba(8,127,91,.12);
-  letter-spacing: 1px;
+.btn-primary{
+  color:white;background:linear-gradient(110deg,var(--emerald),#0b9b70);
+  box-shadow:0 0 30px #087f5b40;
 }
-
-h1 {
-  letter-spacing: -1.5px;
-  text-shadow: 0 0 35px rgba(80,214,162,.1);
+.btn-secondary{background:#ffffff08}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.15)}
+.visual{
+  min-height:390px;border:1px solid #50d6a244;
+  border-radius:28px;padding:28px;position:relative;
+  overflow:hidden;background:linear-gradient(145deg,#172b25dd,#24131fdd);
+  box-shadow:0 25px 90px #0008;
 }
-
-.highlight {
-  background: linear-gradient(90deg, #50d6a2, #d18ba6);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.visual:before{
+  content:"";position:absolute;width:240px;height:240px;
+  border-radius:50%;background:#087f5b55;filter:blur(65px);
+  top:30px;right:20px;
 }
-
-.primary {
-  background: linear-gradient(115deg, #087f5b, #0da879);
-  border: 1px solid rgba(130,255,204,.3);
-  box-shadow: 0 8px 30px rgba(8,127,91,.25);
-  transition: .3s ease;
+.visual-content{position:relative;z-index:1}
+.visual-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.orb{
+  width:155px;height:155px;border-radius:50%;margin:55px auto 30px;
+  background:radial-gradient(circle at 35% 30%,#c2ffe6,#0a9c70 35%,#123b30 70%);
+  box-shadow:0 0 65px #50d6a255,inset -15px -15px 35px #071c16;
+  animation:float 5s ease-in-out infinite;
 }
-
-.primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 35px rgba(8,127,91,.4);
+@keyframes float{50%{transform:translateY(-12px)}}
+.visual-caption{text-align:center;color:#d5e8df}
+section{padding:85px 0}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head h2{font-size:clamp(30px,4vw,45px);margin:12px 0}
+.section-head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:linear-gradient(145deg,#17211fdd,#101316dd);
+  border:1px solid var(--border);border-radius:18px;
+  padding:27px;transition:.3s;
 }
-
-.section-title {
-  color: #e5fff3;
-  letter-spacing: -.5px;
+.card:hover{transform:translateY(-6px);border-color:#50d6a277}
+.card:nth-child(2){background:linear-gradient(145deg,#351727aa,#151316)}
+.card-icon{font-size:27px;margin-bottom:18px}
+.card h3{margin-bottom:10px;font-size:20px}
+.card p{color:var(--muted);font-size:14px}
+.tool-wrap{
+  max-width:780px;margin:auto;padding:32px;
+  border-radius:24px;border:1px solid #50d6a244;
+  background:linear-gradient(145deg,#17211fdd,#24131fbb);
+  box-shadow:0 25px 80px #0006;
 }
-
-.section-desc {
-  color: #a4b8ae;
+.field{margin:18px 0}
+label{display:block;margin-bottom:9px;font-size:14px}
+input,textarea,select{
+  width:100%;padding:14px;border-radius:10px;
+  border:1px solid var(--border);background:#090d12;
+  color:white;outline:none;
 }
-
-.tool-box {
-  background: linear-gradient(145deg,
-    rgba(25,49,40,.92),
-    rgba(35,20,31,.92));
-  border: 1px solid rgba(80,214,162,.28);
-  box-shadow: 0 20px 65px rgba(0,0,0,.28);
-  backdrop-filter: blur(15px);
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--neon)}
+.output{
+  display:none;margin-top:22px;padding:20px;
+  border:1px solid #50d6a255;border-radius:12px;
+  background:#090d12;color:#d9eee5;white-space:pre-wrap;
 }
-
-textarea, select {
-  background: rgba(8,13,15,.8);
-  border: 1px solid #36564a;
-  outline: none;
-  transition: border .3s, box-shadow .3s;
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{text-align:center;padding:25px}
+.number{
+  width:48px;height:48px;display:grid;place-items:center;
+  margin:0 auto 18px;border-radius:50%;
+  background:#087f5b33;color:var(--neon);font-weight:bold;
 }
-
-textarea:focus, select:focus {
-  border-color: #50d6a2;
-  box-shadow: 0 0 0 3px rgba(80,214,162,.12);
+.contact{
+  text-align:center;border-radius:24px;padding:55px 25px;
+  border:1px solid #b85c7e55;
+  background:linear-gradient(120deg,#087f5b33,#641f3b55);
 }
-
-.card {
-  background: linear-gradient(145deg,
-    rgba(24,49,39,.9),
-    rgba(34,20,31,.85));
-  border: 1px solid rgba(80,214,162,.18);
-  transition: transform .35s, border-color .35s,
-              box-shadow .35s;
+footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+[dir="rtl"] body{text-align:right}
+[dir="rtl"] .hero{text-align:right}
+[dir="rtl"] .section-head{text-align:center}
+[dir="rtl"] .steps,[dir="rtl"] .grid{text-align:right}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;padding:65px 0}
+ .grid,.steps{grid-template-columns:1fr}
+ .nav-links{display:none}
+ h1{letter-spacing:-1px}
+ .visual{min-height:340px}
+ .tool-wrap{padding:20px}
 }
-
-.card:hover {
-  transform: translateY(-8px);
-  border-color: #50d6a2;
-  box-shadow: 0 15px 40px rgba(8,127,91,.15);
-}
-
-.card:nth-child(2) {
-  background: linear-gradient(145deg,
-    #291824, #421d30);
-  border-color: rgba(184,92,126,.4);
-}
-
-.card h3 {
-  color: #70e8b6;
-}
-
-.card:nth-child(2) h3 {
-  color: #e5a4bc;
-}
-
-.step {
-  background: rgba(22,38,32,.8);
-  border: 1px solid rgba(80,214,162,.17);
-  transition: .3s ease;
-}
-
-.step:hover {
-  border-color: #50d6a2;
-  transform: translateY(-5px);
-}
-
-.number {
-  color: #50d6a2;
-  text-shadow: 0 0 20px rgba(80,214,162,.3);
-}
-
-.contact {
-  background:
-    radial-gradient(circle at 15% 50%, #164b37, transparent 55%),
-    linear-gradient(120deg, #15251e, #351727);
-  border: 1px solid rgba(80,214,162,.25);
-  box-shadow: 0 20px 55px rgba(0,0,0,.2);
-}
-
-footer {
-  border-color: rgba(80,214,162,.18);
-  color: #91a99d;
-}
-
-@media (max-width: 750px) {
-  .hero {
-    padding: 85px 0 70px;
-  }
-
-  .nav-links a {
-    font-size: 12px;
-  }
-
-  .tool-box {
-    padding: 20px;
-  }
-}
-
- </style>
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>Welcome to My AI Journey!</h1>
-    <p>My name is Ali.</p>
-    <p>I am learning GitHub and Artificial Intelligence.</p>
-    <p>My goal is to build smart AI projects.</p>
+
+<header>
+ <div class="container nav">
+  <a class="logo" href="#home">AI<span>STUDIO.</span></a>
+  <nav class="nav-links">
+   <a href="#home" data-fa="خانه" data-en="Home">Home</a>
+   <a href="#services" data-fa="خدمات" data-en="Services">Services</a>
+   <a href="#writer" data-fa="سناریونویس" data-en="AI Writer">AI Writer</a>
+   <a href="#about" data-fa="درباره ما" data-en="About">About</a>
+   <a href="#contact" data-fa="تماس" data-en="Contact">Contact</a>
+  </nav>
+  <button class="lang" id="langBtn">فارسی</button>
+ </div>
+</header>
+
+<main>
+<section class="container hero" id="home">
+ <div>
+  <div class="eyebrow" data-fa="استودیوی خلاقیت و هوش مصنوعی" data-en="CREATIVE INTELLIGENCE STUDIO">CREATIVE INTELLIGENCE STUDIO</div>
+  <h1 data-fa="ایده‌های بزرگ را به <span class='gradient'>تجربه‌های هوشمند</span> تبدیل کن." data-en="Turn bold ideas into <span class='gradient'>intelligent experiences.</span>">
+   Turn bold ideas into <span class="gradient">intelligent experiences.</span>
+  </h1>
+  <p data-fa="ترکیبی از خلاقیت، استراتژی و هوش مصنوعی برای ساخت محتوای حرفه‌ای و تجربه‌های دیجیتال متفاوت." data-en="A fusion of creativity, strategy and artificial intelligence to build professional content and distinctive digital experiences.">
+   A fusion of creativity, strategy and artificial intelligence to build professional content and distinctive digital experiences.
+  </p>
+  <div class="actions">
+   <a class="btn btn-primary" href="#writer" data-fa="شروع سناریونویسی ←" data-en="Explore AI Writer →">Explore AI Writer →</a>
+   <a class="btn btn-secondary" href="#services" data-fa="کشف خدمات" data-en="Discover Services">Discover Services</a>
   </div>
+ </div>
+ <div class="visual">
+  <div class="visual-content">
+   <div class="visual-top"><span>AI STUDIO / SYSTEM</span><span>● ONLINE</span></div>
+   <div class="orb"></div>
+   <div class="visual-caption">
+    <h3>Human Creativity × AI</h3>
+    <p data-fa="آینده با یک ایده شروع می‌شود." data-en="The future starts with one idea.">The future starts with one idea.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow" data-fa="توانایی‌های ما" data-en="WHAT WE DO">WHAT WE DO</div>
+   <h2 data-fa="خدمات استودیو" data-en="Studio Services">Studio Services</h2>
+   <p data-fa="از ایده تا اجرای یک تجربه دیجیتال." data-en="From the first idea to a complete digital experience.">From the first idea to a complete digital experience.</p>
+  </div>
+  <div class="grid">
+   <article class="card">
+    <div class="card-icon">✦</div>
+    <h3 data-fa="سناریونویسی هوشمند" data-en="AI Scriptwriting">AI Scriptwriting</h3>
+    <p data-fa="طراحی سناریو برای ویدئو، تبلیغات، شبکه‌های اجتماعی و داستان‌گویی." data-en="Scripts for videos, advertising, social media and storytelling.">Scripts for videos, advertising, social media and storytelling.</p>
+   </article>
+   <article class="card">
+    <div class="card-icon">◈</div>
+    <h3 data-fa="استراتژی محتوا" data-en="Content Strategy">Content Strategy</h3>
+    <p data-fa="ایده‌پردازی و طراحی مسیر محتوایی برای برندها و سازندگان محتوا." data-en="Creative direction and content planning for brands and creators.">Creative direction and content planning for brands and creators.</p>
+   </article>
+   <article class="card">
+    <div class="card-icon">⌘</div>
+    <h3 data-fa="راهکارهای هوش مصنوعی" data-en="AI Solutions">AI Solutions</h3>
+    <p data-fa="طراحی ابزارها و گردش‌کارهای هوشمند برای کسب‌وکارها." data-en="Smart tools and workflows designed for modern businesses.">Smart tools and workflows designed for modern businesses.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="writer">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">AI CREATIVE TOOL</div>
+   <h2 data-fa="AI Script Writer" data-en="AI Script Writer">AI Script Writer</h2>
+   <p data-fa="ایده‌ات را وارد کن و یک پیش‌نویس ساختاریافته دریافت کن." data-en="Describe your idea and create a structured script brief.">Describe your idea and create a structured script brief.</p>
+  </div>
+  <div class="tool-wrap">
+   <div class="field">
+    <label data-fa="موضوع یا ایده ویدئو" data-en="Video topic or idea">Video topic or idea</label>
+    <textarea id="idea" placeholder="Describe your video idea..."></textarea>
+   </div>
+   <div class="field">
+    <label data-fa="نوع محتوا" data-en="Content type">Content type</label>
+    <select id="kind">
+     <option value="Social media video">Social media video</option>
+     <option value="Advertisement">Advertisement</option>
+     <option value="YouTube video">YouTube video</option>
+     <option value="Short film">Short film</option>
+    </select>
+   </div>
+   <div class="field">
+    <label data-fa="لحن محتوا" data-en="Tone">Tone</label>
+    <select id="tone">
+     <option value="Professional">Professional</option>
+     <option value="Emotional">Emotional</option>
+     <option value="Cinematic">Cinematic</option>
+     <option value="Funny">Funny</option>
+    </select>
+   </div>
+   <button class="btn btn-primary" id="generate" data-fa="ساخت پیش‌نویس سناریو" data-en="Generate Script Brief">Generate Script Brief</button>
+   <div class="output" id="output"></div>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:15px" data-fa="نسخه آزمایشی: این ابزار هنوز به مدل هوش مصنوعی متصل نیست." data-en="Prototype: this tool is not connected to an AI model yet.">Prototype: this tool is not connected to an AI model yet.</p>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow" data-fa="مسیر همکاری" data-en="OUR PROCESS">OUR PROCESS</div>
+   <h2 data-fa="ایده تا نتیجه" data-en="From Idea to Impact">From Idea to Impact</h2>
+  </div>
+  <div class="steps">
+   <div class="step"><div class="number">01</div><h3 data-fa="کشف ایده" data-en="Discover">Discover</h3><p data-fa="نیاز و هدف پروژه را مشخص می‌کنیم." data-en="We understand your goals and needs.">We understand your goals and needs.</p></div>
+   <div class="step"><div class="number">02</div><h3 data-fa="طراحی راهکار" data-en="Design">Design</h3><p data-fa="استراتژی و مسیر خلاقانه را می‌سازیم." data-en="We shape the creative strategy.">We shape the creative strategy.</p></div>
+   <div class="step"><div class="number">03</div><h3 data-fa="اجرا و توسعه" data-en="Create">Create</h3><p data-fa="ایده را به خروجی قابل استفاده تبدیل می‌کنیم." data-en="We turn ideas into real outcomes.">We turn ideas into real outcomes.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="contact">
+   <div class="eyebrow" data-fa="بیایید چیزی متفاوت بسازیم" data-en="LET'S BUILD SOMETHING DIFFERENT">LET'S BUILD SOMETHING DIFFERENT</div>
+   <h2 style="font-size:35px;margin:15px 0" data-fa="ایده بعدی تو از کجا شروع می‌شود؟" data-en="Where does your next idea begin?">Where does your next idea begin?</h2>
+   <p style="color:var(--muted);margin-bottom:25px" data-fa="برای شروع یک پروژه خلاقانه آماده‌ایم." data-en="Ready to start a creative project.">Ready to start a creative project.</p>
+   <a class="btn btn-primary" href="mailto:hello@example.com" data-fa="ارتباط با استودیو" data-en="Contact the Studio">Contact the Studio</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">© 2026 AI Studio. Creative Intelligence.</div>
+</footer>
+
+<script>
+let language = "en";
+const langBtn = document.getElementById("langBtn");
+
+function setLanguage(lang) {
+ language = lang;
+ document.documentElement.lang = lang;
+ document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+ document.querySelectorAll("[data-fa]").forEach(el => {
+   el.innerHTML = el.dataset[lang];
+ });
+ langBtn.textContent = lang === "fa" ? "English" : "فارسی";
+}
+langBtn.addEventListener("click", () => {
+ setLanguage(language === "en" ? "fa" : "en");
+});
+
+document.getElementById("generate").addEventListener("click", () => {
+ const idea = document.getElementById("idea").value.trim();
+ const kind = document.getElementById("kind").value;
+ const tone = document.getElementById("tone").value;
+ const output = document.getElementById("output");
+
+ if (!idea) {
+   alert(language === "fa" ? "لطفاً ابتدا ایده خود را وارد کن." : "Please enter your idea first.");
+   return;
+ }
+
+ output.textContent =
+ (language === "fa" ? "پیش‌نویس ساختاریافته سناریو\n\n" : "STRUCTURED SCRIPT BRIEF\n\n") +
+ (language === "fa" ? "ایده: " : "Idea: ") + idea + "\n" +
+ (language === "fa" ? "نوع محتوا: " : "Content type: ") + kind + "\n" +
+ (language === "fa" ? "لحن: " : "Tone: ") + tone + "\n\n" +
+ (language === "fa"
+ ? "۱. شروع: یک قلاب جذاب برای جلب توجه مخاطب.\n۲. بدنه: توضیح پیام اصلی و نکات کلیدی.\n۳. نقطه اوج: ارائه مهم‌ترین بخش داستان.\n۴. پایان: جمع‌بندی و دعوت به اقدام.\n\nاین فقط یک قالب اولیه است و هنوز توسط هوش مصنوعی تولید نشده است."
+ : "1. Hook: Open with an attention-grabbing idea.\n2. Body: Develop the core message and key points.\n3. Climax: Deliver the strongest moment.\n4. Ending: Wrap up with a clear call to action.\n\nThis is a starter template, not AI-generated content yet.");
+ output.style.display = "block";
+});
+</script>
 </body>
 </html>
