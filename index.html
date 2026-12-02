@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090D12">
-<title>AI Studio | Creative Intelligence</title>
-<style>
+<title>NEXORA | Beyond Ideas. Into Intelligence.</title>
+   <style>
 :root {
   --bg:#090D12;
   --panel:#111A19;
@@ -171,13 +171,160 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
  .visual{min-height:340px}
  .tool-wrap{padding:20px}
 }
+
+/* =================================
+   NEXORA - FOUNDER SECTION
+================================= */
+
+.founder-section {
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.founder-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.founder-photo {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  margin-left: auto;
+  border: 1px solid rgba(80, 214, 162, 0.25);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+}
+
+.founder-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.founder-copy {
+  max-width: 570px;
+}
+
+.founder-role {
+  color: var(--neon);
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.founder-copy h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.35;
+  margin-bottom: 22px;
+}
+
+.founder-copy p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 2;
+}
+
+.founder-signature {
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--neon);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 800px) {
+  .founder-section {
+    padding: 65px 0;
+  }
+
+  .founder-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .founder-photo {
+    width: min(100%, 380px);
+    margin: 0 auto;
+  }
+
+  .founder-copy {
+    max-width: 100%;
+    text-align: center;
+  }
+}
+/* NEXORA ABOUT VALUES */
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 65px;
+}
+
+.value-item {
+  padding: 25px 20px;
+  background: rgba(23, 33, 31, 0.65);
+  border: 1px solid rgba(80, 214, 162, 0.16);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease,
+              border-color 0.3s ease,
+              background 0.3s ease;
+}
+
+.value-item:hover {
+  transform: translateY(-5px);
+  border-color: rgba(80, 214, 162, 0.5);
+  background: rgba(23, 33, 31, 0.9);
+}
+
+.value-item h3 {
+  color: var(--neon);
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.value-item p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .about-values {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  .value-item {
+    padding: 20px 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .about-values {
+    grid-template-columns: 1fr;
+  }
+}
+ 
 </style>
 </head>
 <body>
 
 <header>
  <div class="container nav">
-  <a class="logo" href="#home">AI<span>STUDIO.</span></a>
+  <a class="logo" href="#home">NEX<span>ORA.</span></a>
   <nav class="nav-links">
    <a href="#home" data-fa="خانه" data-en="Home">Home</a>
    <a href="#services" data-fa="خدمات" data-en="Services">Services</a>
@@ -206,7 +353,10 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
  </div>
  <div class="visual">
   <div class="visual-content">
-   <div class="visual-top"><span>AI STUDIO / SYSTEM</span><span>● ONLINE</span></div>
+ <div class="visual-top">
+  <span>NEXORA / INTELLIGENCE</span>
+  <span>● ONLINE</span>
+</div>
    <div class="orb"></div>
    <div class="visual-caption">
     <h3>Human Creativity × AI</h3>
@@ -280,7 +430,7 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
  </div>
 </section>
 
-<section id="about">
+<section id="process">
  <div class="container">
   <div class="section-head">
    <div class="eyebrow" data-fa="مسیر همکاری" data-en="OUR PROCESS">OUR PROCESS</div>
@@ -294,7 +444,89 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
  </div>
 </section>
 
-<section id="contact">
+
+<!-- ABOUT NEXORA -->
+<section id="about" class="founder-section">
+  <div class="container">
+
+    <div class="founder-layout">
+
+      <div class="founder-photo">
+        <img
+          src="assets/Gemini_Generated_Image_yrsumgyrsumgyrsu.png"
+          alt="Founder and Creative Director of NEXORA"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="founder-copy">
+
+        <div class="eyebrow"
+          data-fa="درباره نکسورا"
+          data-en="ABOUT NEXORA">
+          ABOUT NEXORA
+        </div>
+
+        <div class="founder-role"
+          data-fa="بنیان‌گذار و مدیر خلاقیت"
+          data-en="Founder &amp; Creative Director">
+          Founder &amp; Creative Director
+        </div>
+
+        <h2
+          data-fa="فراتر از ایده‌ها، به‌سوی هوشمندی"
+          data-en="Beyond Ideas. Into Intelligence.">
+          Beyond Ideas. Into Intelligence.
+        </h2>
+
+        <p
+          data-fa="NEXORA یک استودیوی خلاقیت و تولید محتوای مبتنی بر هوش مصنوعی است که با ترکیب تفکر استراتژیک، خلاقیت انسانی و فناوری‌های هوشمند، ایده‌ها و نیازهای کسب‌وکارها را به محتوای حرفه‌ای و تأثیرگذار تبدیل می‌کند."
+          data-en="NEXORA is an AI-powered creative and content production studio that combines strategic thinking, human creativity, and intelligent technologies to transform business ideas and needs into professional, impactful content.">
+          NEXORA is an AI-powered creative and content production studio that combines strategic thinking, human creativity, and intelligent technologies to transform business ideas and needs into professional, impactful content.
+        </p>
+
+        <p
+          data-fa="ما معتقدیم ارزش واقعی هوش مصنوعی تنها در سرعت تولید نیست؛ بلکه در توانایی شناخت مسئله، انتخاب مسیر درست و خلق نتیجه‌ای هدفمند و قابل استفاده است."
+          data-en="We believe the true value of AI goes beyond production speed. It lies in understanding problems, choosing the right direction, and creating purposeful, practical results.">
+          We believe the true value of AI goes beyond production speed. It lies in understanding problems, choosing the right direction, and creating purposeful, practical results.
+        </p>
+
+        <p
+          data-fa="NEXORA با هدایت بنیان‌گذار خود شکل گرفته است. رویکرد ما بر شناخت دقیق نیاز، طراحی مسیر خلاقانه، انتخاب فناوری مناسب و مدیریت فرایند تولید استوار است. فناوری برای ما جایگزین تفکر انسانی نیست؛ ابزاری برای گسترش خلاقیت و ارتقای کیفیت اجراست."
+          data-en="Guided by its founder, NEXORA focuses on understanding needs, shaping creative direction, selecting the right technologies, and managing production. Technology is not a replacement for human thinking; it is a tool to expand creativity and improve execution.">
+          Guided by its founder, NEXORA focuses on understanding needs, shaping creative direction, selecting the right technologies, and managing production. Technology is not a replacement for human thinking; it is a tool to expand creativity and improve execution.
+        </p>
+
+        <div class="founder-signature">NEXORA</div>
+
+      </div>
+    </div>
+
+    <div class="about-values">
+
+  <div class="value-item">
+    <h3 data-fa="تفکر هوشمند" data-en="Intelligent Thinking">Intelligent Thinking</h3>
+  </div>
+
+  <div class="value-item">
+    <h3 data-fa="تعالی خلاقیت" data-en="Creative Excellence">Creative Excellence</h3>
+  </div>
+
+  <div class="value-item">
+    <h3 data-fa="اجرای هدفمند" data-en="Purposeful Execution">Purposeful Execution</h3>
+  </div>
+
+  <div class="value-item">
+    <h3 data-fa="کیفیت و اعتماد" data-en="Quality &amp; Trust">Quality &amp; Trust</h3>
+  </div>
+
+</div>
+    </div>
+  </div>
+</section>
+<!-- END ABOUT NEXORA -->
+
+  <section id="contact">
  <div class="container">
   <div class="contact">
    <div class="eyebrow" data-fa="بیایید چیزی متفاوت بسازیم" data-en="LET'S BUILD SOMETHING DIFFERENT">LET'S BUILD SOMETHING DIFFERENT</div>
@@ -307,7 +539,9 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
 </main>
 
 <footer>
- <div class="container">© 2026 AI Studio. Creative Intelligence.</div>
+ <div class="container">
+   © 2026 NEXORA. Beyond Ideas. Into Intelligence.
+ </div>
 </footer>
 
 <script>
@@ -315,18 +549,23 @@ let language = "en";
 const langBtn = document.getElementById("langBtn");
 
 function setLanguage(lang) {
- language = lang;
- document.documentElement.lang = lang;
- document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
- document.querySelectorAll("[data-fa]").forEach(el => {
-   el.innerHTML = el.dataset[lang];
- });
- langBtn.textContent = lang === "fa" ? "English" : "فارسی";
+  language = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-fa]").forEach(el => {
+    const translation = el.dataset[lang];
+
+    if (translation !== undefined) {
+      el.textContent = translation;
+    }
+  });
+
+  langBtn.textContent = lang === "fa" ? "English" : "فارسی";
 }
 langBtn.addEventListener("click", () => {
- setLanguage(language === "en" ? "fa" : "en");
+  setLanguage(language === "en" ? "fa" : "en");
 });
-
 document.getElementById("generate").addEventListener("click", () => {
  const idea = document.getElementById("idea").value.trim();
  const kind = document.getElementById("kind").value;
