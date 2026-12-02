@@ -338,6 +338,36 @@ html[lang="fa"] .btn{line-height:1.8}
     grid-template-columns: 1fr;
   }
 }
+
+/* Persian layout and form controls */
+html[lang="fa"] .process-copy,
+html[lang="fa"] .founder-copy,
+html[lang="fa"] .value-item,
+html[lang="fa"] .card {
+  text-align: right;
+}
+
+html[lang="fa"] input,
+html[lang="fa"] textarea,
+html[lang="fa"] select {
+  direction: rtl;
+  text-align: right;
+  font-family: Tahoma, "Segoe UI", sans-serif;
+}
+
+html[lang="fa"] .process-copy h3,
+html[lang="fa"] .founder-copy h2,
+html[lang="fa"] .section-head h2 {
+  overflow-wrap: anywhere;
+}
+
+html[lang="fa"] .process-kicker {
+  letter-spacing: 0;
+}
+
+html[lang="fa"] .visual-top {
+  direction: ltr;
+}
  
 </style>
 </head>
@@ -423,7 +453,9 @@ html[lang="fa"] .btn{line-height:1.8}
   <div class="tool-wrap">
    <div class="field">
     <label data-fa="موضوع یا ایده ویدئو" data-en="Video topic or idea">Video topic or idea</label>
-    <textarea id="idea" placeholder="Describe your video idea..."></textarea>
+    <textarea id="idea" placeholder="Describe your video idea..."
+      data-placeholder-fa="ایده یا موضوع ویدئوی خود را بنویسید..."
+      data-placeholder-en="Describe your video idea..."></textarea>
    </div>
    <div class="field">
     <label data-fa="نوع محتوا" data-en="Content type">Content type</label>
@@ -584,7 +616,14 @@ function setLanguage(lang) {
     if (translation !== undefined) el.innerHTML = translation;
   });
 
+  document.querySelectorAll("[data-placeholder-fa]").forEach(el => {
+    const key = lang === "fa" ? "placeholderFa" : "placeholderEn";
+    const translation = el.dataset[key];
+    if (translation !== undefined) el.placeholder = translation;
+  });
+
   langBtn.textContent = lang === "fa" ? "English" : "فارسی";
+  langBtn.setAttribute("aria-label", lang === "fa" ? "Switch language to English" : "تغییر زبان به فارسی");
 }
 langBtn.addEventListener("click", () => {
   setLanguage(language === "en" ? "fa" : "en");
