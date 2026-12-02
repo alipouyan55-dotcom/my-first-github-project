@@ -58,6 +58,8 @@ header{
   border:1px solid var(--border);background:#17211f;
   color:white;padding:9px 15px;border-radius:30px;
 }
+.menu-toggle{display:none;border:1px solid var(--border);background:#17211f;color:white;border-radius:10px;padding:8px 12px;font-size:20px;}
+.menu-toggle:focus-visible,.lang:focus-visible,.btn:focus-visible{outline:2px solid var(--neon);outline-offset:3px;}
 .hero{
   min-height:660px;display:grid;
   grid-template-columns:1.1fr .9fr;
@@ -166,7 +168,12 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
 @media(max-width:800px){
  .hero{grid-template-columns:1fr;padding:65px 0}
  .grid,.steps{grid-template-columns:1fr}
- .nav-links{display:none}
+ .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+ .nav{position:relative}
+ .nav-links{display:none;position:absolute;top:calc(100% - 1px);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px;background:#090d12f5;border:1px solid var(--border);border-radius:0 0 14px 14px;}
+ .nav-links.is-open{display:flex}
+ .nav-links a{padding:12px 4px;border-bottom:1px solid var(--border)}
+ .nav-links a:last-child{border-bottom:0}
  h1{letter-spacing:-1px}
  .visual{min-height:340px}
  .tool-wrap{padding:20px}
@@ -178,7 +185,8 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
 <header>
  <div class="container nav">
   <a class="logo" href="#home">AI<span>STUDIO.</span></a>
-  <nav class="nav-links">
+  <button class="menu-toggle" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation">☰</button>
+  <nav class="nav-links" id="mainNav">
    <a href="#home" data-fa="خانه" data-en="Home">Home</a>
    <a href="#services" data-fa="خدمات" data-en="Services">Services</a>
    <a href="#writer" data-fa="سناریونویس" data-en="AI Writer">AI Writer</a>
@@ -252,11 +260,11 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
   </div>
   <div class="tool-wrap">
    <div class="field">
-    <label data-fa="موضوع یا ایده ویدئو" data-en="Video topic or idea">Video topic or idea</label>
+    <label for="idea" data-fa="موضوع یا ایده ویدئو" data-en="Video topic or idea">Video topic or idea</label>
     <textarea id="idea" placeholder="Describe your video idea..."></textarea>
    </div>
    <div class="field">
-    <label data-fa="نوع محتوا" data-en="Content type">Content type</label>
+    <label for="kind" data-fa="نوع محتوا" data-en="Content type">Content type</label>
     <select id="kind">
      <option value="Social media video">Social media video</option>
      <option value="Advertisement">Advertisement</option>
@@ -265,7 +273,7 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
     </select>
    </div>
    <div class="field">
-    <label data-fa="لحن محتوا" data-en="Tone">Tone</label>
+    <label for="tone" data-fa="لحن محتوا" data-en="Tone">Tone</label>
     <select id="tone">
      <option value="Professional">Professional</option>
      <option value="Emotional">Emotional</option>
@@ -274,7 +282,8 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
     </select>
    </div>
    <button class="btn btn-primary" id="generate" data-fa="ساخت پیش‌نویس سناریو" data-en="Generate Script Brief">Generate Script Brief</button>
-   <div class="output" id="output"></div>
+   <div class="output" id="output" role="status" aria-live="polite"></div>
+   <button class="btn btn-secondary" id="copyOutput" type="button" style="display:none;margin-top:12px" data-fa="کپی خروجی" data-en="Copy output">Copy output</button>
   </div>
   <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:15px" data-fa="نسخه آزمایشی: این ابزار هنوز به مدل هوش مصنوعی متصل نیست." data-en="Prototype: this tool is not connected to an AI model yet.">Prototype: this tool is not connected to an AI model yet.</p>
  </div>
@@ -313,6 +322,22 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
 <script>
 let language = "en";
 const langBtn = document.getElementById("langBtn");
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+const copyOutput = document.getElementById("copyOutput");
+
+menuToggle.addEventListener("click", () => {
+ const isOpen = mainNav.classList.toggle("is-open");
+ menuToggle.setAttribute("aria-expanded", String(isOpen));
+ menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+ menuToggle.textContent = isOpen ? "×" : "☰";
+});
+mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+ mainNav.classList.remove("is-open");
+ menuToggle.setAttribute("aria-expanded", "false");
+ menuToggle.setAttribute("aria-label", "Open navigation");
+ menuToggle.textContent = "☰";
+}));
 
 function setLanguage(lang) {
  language = lang;
@@ -347,6 +372,16 @@ document.getElementById("generate").addEventListener("click", () => {
  ? "۱. شروع: یک قلاب جذاب برای جلب توجه مخاطب.\n۲. بدنه: توضیح پیام اصلی و نکات کلیدی.\n۳. نقطه اوج: ارائه مهم‌ترین بخش داستان.\n۴. پایان: جمع‌بندی و دعوت به اقدام.\n\nاین فقط یک قالب اولیه است و هنوز توسط هوش مصنوعی تولید نشده است."
  : "1. Hook: Open with an attention-grabbing idea.\n2. Body: Develop the core message and key points.\n3. Climax: Deliver the strongest moment.\n4. Ending: Wrap up with a clear call to action.\n\nThis is a starter template, not AI-generated content yet.");
  output.style.display = "block";
+ copyOutput.style.display = "inline-block";
+});
+
+copyOutput.addEventListener("click", async () => {
+ try {
+  await navigator.clipboard.writeText(output.textContent);
+  copyOutput.textContent = language === "fa" ? "کپی شد ✓" : "Copied ✓";
+ } catch {
+  copyOutput.textContent = language === "fa" ? "کپی خودکار در دسترس نیست" : "Clipboard unavailable";
+ }
 });
 </script>
 </body>
