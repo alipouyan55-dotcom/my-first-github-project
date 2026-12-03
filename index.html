@@ -73,13 +73,20 @@ header{
 }
 .nav{
   min-height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;
+  justify-content:space-between;gap:20px;position:relative;
 }
 .logo{font-size:23px;font-weight:800;letter-spacing:-1px}
 .logo span{color:var(--neon)}
 .nav-links{display:flex;gap:26px;align-items:center}
 .nav-links a{font-size:14px;color:#c2cec9}
 .nav-links a:hover{color:var(--neon)}
+.menu-toggle{
+  display:none;border:1px solid var(--border);background:#17211f;
+  color:var(--white);padding:9px 13px;border-radius:10px;
+}
+.menu-toggle:focus-visible,.lang:focus-visible,.nav-links a:focus-visible{
+  outline:2px solid var(--neon);outline-offset:3px;
+}
 .lang{
   border:1px solid var(--border);background:#17211f;
   color:white;padding:9px 15px;border-radius:30px;
@@ -192,7 +199,15 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
 @media(max-width:800px){
  .hero{grid-template-columns:1fr;padding:65px 0}
  .grid,.steps{grid-template-columns:1fr}
- .nav-links{display:none}
+ .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+ .nav-links{
+  display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;
+  padding:18px 5%;background:#090d12f5;border-bottom:1px solid var(--border);
+  flex-direction:column;align-items:stretch;gap:14px;
+  backdrop-filter:blur(18px);
+ }
+ .nav-links.is-open{display:flex}
+ .nav-links a{padding:7px 0}
  h1{letter-spacing:-1px}
  .visual{min-height:340px}
  .tool-wrap{padding:20px}
@@ -351,14 +366,17 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
 <header>
  <div class="container nav">
   <a class="logo" href="#home">NEX<span>ORA.</span></a>
-  <nav class="nav-links">
+  <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
    <a href="#home" data-fa="خانه" data-en="Home">Home</a>
    <a href="#services" data-fa="خدمات" data-en="Services">Services</a>
    <a href="#writer" data-fa="سناریونویس" data-en="AI Writer">AI Writer</a>
    <a href="#about" data-fa="درباره ما" data-en="About">About</a>
    <a href="#contact" data-fa="تماس" data-en="Contact">Contact</a>
   </nav>
-  <button class="lang" id="langBtn">فارسی</button>
+  <div class="nav-actions">
+   <button class="menu-toggle" id="menuBtn" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation">☰</button>
+   <button class="lang" id="langBtn" type="button">فارسی</button>
+  </div>
  </div>
 </header>
 
@@ -402,18 +420,18 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
   <div class="grid">
    <article class="card">
     <div class="card-icon">✦</div>
-    <h3 data-fa="سناریونویسی هوشمند" data-en="AI Scriptwriting">AI Scriptwriting</h3>
-    <p data-fa="طراحی سناریو برای ویدئو، تبلیغات، شبکه‌های اجتماعی و داستان‌گویی." data-en="Scripts for videos, advertising, social media and storytelling.">Scripts for videos, advertising, social media and storytelling.</p>
+    <h3 data-fa="تولید و تدوین ویدئو" data-en="Video Production &amp; Editing">Video Production &amp; Editing</h3>
+    <p data-fa="تولید ویدئوهای تبلیغاتی، معرفی محصول و محتوای حرفه‌ای با ترکیب تصویر واقعی و ابزارهای هوشمند." data-en="Promotional films, product videos and professional content combining real footage with intelligent tools.">Promotional films, product videos and professional content combining real footage with intelligent tools.</p>
    </article>
    <article class="card">
     <div class="card-icon">◈</div>
-    <h3 data-fa="استراتژی محتوا" data-en="Content Strategy">Content Strategy</h3>
-    <p data-fa="ایده‌پردازی و طراحی مسیر محتوایی برای برندها و سازندگان محتوا." data-en="Creative direction and content planning for brands and creators.">Creative direction and content planning for brands and creators.</p>
+    <h3 data-fa="سناریونویسی و استراتژی محتوا" data-en="Scriptwriting &amp; Content Strategy">Scriptwriting &amp; Content Strategy</h3>
+    <p data-fa="ایده‌پردازی، نگارش سناریو و طراحی مسیر محتوایی برای برندها، کسب‌وکارها و سازندگان محتوا." data-en="Concept development, scriptwriting and content planning for brands, businesses and creators.">Concept development, scriptwriting and content planning for brands, businesses and creators.</p>
    </article>
    <article class="card">
     <div class="card-icon">⌘</div>
-    <h3 data-fa="راهکارهای هوش مصنوعی" data-en="AI Solutions">AI Solutions</h3>
-    <p data-fa="طراحی ابزارها و گردش‌کارهای هوشمند برای کسب‌وکارها." data-en="Smart tools and workflows designed for modern businesses.">Smart tools and workflows designed for modern businesses.</p>
+    <h3 data-fa="تصاویر هوشمند و راهکارهای AI" data-en="AI Visuals &amp; Intelligent Solutions">AI Visuals &amp; Intelligent Solutions</h3>
+    <p data-fa="خلق تصاویر و دارایی‌های بصری مبتنی بر هوش مصنوعی و طراحی گردش‌کارهای هوشمند برای کسب‌وکارها." data-en="AI-powered visual assets and practical intelligent workflows designed around business needs.">AI-powered visual assets and practical intelligent workflows designed around business needs.</p>
    </article>
   </div>
  </div>
@@ -534,18 +552,22 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
 
   <div class="value-item">
     <h3 data-fa="تفکر هوشمند" data-en="Intelligent Thinking">Intelligent Thinking</h3>
+    <p data-fa="شناخت مسئله پیش از انتخاب ابزار و شروع اجرا." data-en="Understand the problem before choosing tools or starting production.">Understand the problem before choosing tools or starting production.</p>
   </div>
 
   <div class="value-item">
     <h3 data-fa="تعالی خلاقیت" data-en="Creative Excellence">Creative Excellence</h3>
+    <p data-fa="ترکیب نگاه انسانی با ظرفیت فناوری‌های نو." data-en="Combine human perspective with the possibilities of emerging technology.">Combine human perspective with the possibilities of emerging technology.</p>
   </div>
 
   <div class="value-item">
     <h3 data-fa="اجرای هدفمند" data-en="Purposeful Execution">Purposeful Execution</h3>
+    <p data-fa="تبدیل ایده به خروجی روشن، کاربردی و قابل ارزیابی." data-en="Turn ideas into clear, useful and measurable outcomes.">Turn ideas into clear, useful and measurable outcomes.</p>
   </div>
 
   <div class="value-item">
     <h3 data-fa="کیفیت و اعتماد" data-en="Quality &amp; Trust">Quality &amp; Trust</h3>
+    <p data-fa="تعهد به دقت، شفافیت و استاندارد حرفه‌ای در هر پروژه." data-en="Commit to accuracy, transparency and professional standards in every project.">Commit to accuracy, transparency and professional standards in every project.</p>
   </div>
 
 </div>
@@ -575,6 +597,27 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
 <script>
 let language = "en";
 const langBtn = document.getElementById("langBtn");
+const menuBtn = document.getElementById("menuBtn");
+const primaryNav = document.getElementById("primaryNav");
+
+function closeMenu() {
+  primaryNav.classList.remove("is-open");
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-label", language === "fa" ? "باز کردن منو" : "Open navigation");
+  menuBtn.textContent = "☰";
+}
+
+menuBtn.addEventListener("click", () => {
+  const isOpen = primaryNav.classList.toggle("is-open");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+  menuBtn.setAttribute("aria-label", isOpen ? (language === "fa" ? "بستن منو" : "Close navigation") : (language === "fa" ? "باز کردن منو" : "Open navigation"));
+  menuBtn.textContent = isOpen ? "×" : "☰";
+});
+
+primaryNav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeMenu();
+});
 
 function setLanguage(lang) {
   language = lang;
@@ -595,6 +638,11 @@ function setLanguage(lang) {
   });
 
   langBtn.textContent = lang === "fa" ? "English" : "فارسی";
+  if (primaryNav.classList.contains("is-open")) {
+    menuBtn.setAttribute("aria-label", lang === "fa" ? "بستن منو" : "Close navigation");
+  } else {
+    menuBtn.setAttribute("aria-label", lang === "fa" ? "باز کردن منو" : "Open navigation");
+  }
 }
 langBtn.addEventListener("click", () => {
   setLanguage(language === "en" ? "fa" : "en");
