@@ -14,6 +14,9 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="NEXORA | Beyond Ideas. Into Intelligence.">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="fa" href="fa/">
+<link rel="alternate" hreflang="x-default" href="./">
 <meta name="twitter:description" content="Intelligent video, scripts, AI-powered visuals, and creative solutions.">
 <title>NEXORA | Beyond Ideas. Into Intelligence.</title>
 <script type="application/ld+json">
@@ -375,7 +378,7 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
   </nav>
   <div class="nav-actions">
    <button class="menu-toggle" id="menuBtn" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation">☰</button>
-   <button class="lang" id="langBtn" type="button">فارسی</button>
+   <a class="lang" href="fa/" lang="fa" hreflang="fa">فارسی</a>
   </div>
  </div>
 </header>
@@ -596,7 +599,6 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
 
 <script>
 let language = "en";
-const langBtn = document.getElementById("langBtn");
 const menuBtn = document.getElementById("menuBtn");
 const primaryNav = document.getElementById("primaryNav");
 
@@ -619,34 +621,6 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeMenu();
 });
 
-function setLanguage(lang) {
-  language = lang;
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-fa]").forEach(el => {
-    const translation = el.dataset[lang];
-
-    if (translation !== undefined) {
-      el.innerHTML = translation;
-    }
-  });
-
-  document.querySelectorAll("[data-fa-placeholder]").forEach(el => {
-    const placeholder = el.dataset[`${lang}Placeholder`];
-    if (placeholder !== undefined) el.placeholder = placeholder;
-  });
-
-  langBtn.textContent = lang === "fa" ? "English" : "فارسی";
-  if (primaryNav.classList.contains("is-open")) {
-    menuBtn.setAttribute("aria-label", lang === "fa" ? "بستن منو" : "Close navigation");
-  } else {
-    menuBtn.setAttribute("aria-label", lang === "fa" ? "باز کردن منو" : "Open navigation");
-  }
-}
-langBtn.addEventListener("click", () => {
-  setLanguage(language === "en" ? "fa" : "en");
-});
 document.getElementById("generate").addEventListener("click", () => {
  const idea = document.getElementById("idea").value.trim();
  const kindSelect = document.getElementById("kind");
