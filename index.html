@@ -403,24 +403,26 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
   <div class="tool-wrap">
    <div class="field">
     <label data-fa="موضوع یا ایده ویدئو" data-en="Video topic or idea">Video topic or idea</label>
-    <textarea id="idea" placeholder="Describe your video idea..."></textarea>
+    <textarea id="idea" placeholder="Describe your video idea..."
+      data-fa-placeholder="ایده ویدئوی خود را اینجا توضیح بده..."
+      data-en-placeholder="Describe your video idea..."></textarea>
    </div>
    <div class="field">
     <label data-fa="نوع محتوا" data-en="Content type">Content type</label>
     <select id="kind">
-     <option value="Social media video">Social media video</option>
-     <option value="Advertisement">Advertisement</option>
-     <option value="YouTube video">YouTube video</option>
-     <option value="Short film">Short film</option>
+     <option value="Social media video" data-fa="ویدئوی شبکه‌های اجتماعی" data-en="Social media video">Social media video</option>
+     <option value="Advertisement" data-fa="تبلیغات" data-en="Advertisement">Advertisement</option>
+     <option value="YouTube video" data-fa="ویدئوی یوتیوب" data-en="YouTube video">YouTube video</option>
+     <option value="Short film" data-fa="فیلم کوتاه" data-en="Short film">Short film</option>
     </select>
    </div>
    <div class="field">
     <label data-fa="لحن محتوا" data-en="Tone">Tone</label>
     <select id="tone">
-     <option value="Professional">Professional</option>
-     <option value="Emotional">Emotional</option>
-     <option value="Cinematic">Cinematic</option>
-     <option value="Funny">Funny</option>
+     <option value="Professional" data-fa="حرفه‌ای" data-en="Professional">Professional</option>
+     <option value="Emotional" data-fa="احساسی" data-en="Emotional">Emotional</option>
+     <option value="Cinematic" data-fa="سینمایی" data-en="Cinematic">Cinematic</option>
+     <option value="Funny" data-fa="طنزآمیز" data-en="Funny">Funny</option>
     </select>
    </div>
    <button class="btn btn-primary" id="generate" data-fa="ساخت پیش‌نویس سناریو" data-en="Generate Script Brief">Generate Script Brief</button>
@@ -557,8 +559,13 @@ function setLanguage(lang) {
     const translation = el.dataset[lang];
 
     if (translation !== undefined) {
-      el.textContent = translation;
+      el.innerHTML = translation;
     }
+  });
+
+  document.querySelectorAll("[data-fa-placeholder]").forEach(el => {
+    const placeholder = el.dataset[`${lang}Placeholder`];
+    if (placeholder !== undefined) el.placeholder = placeholder;
   });
 
   langBtn.textContent = lang === "fa" ? "English" : "فارسی";
@@ -568,8 +575,10 @@ langBtn.addEventListener("click", () => {
 });
 document.getElementById("generate").addEventListener("click", () => {
  const idea = document.getElementById("idea").value.trim();
- const kind = document.getElementById("kind").value;
- const tone = document.getElementById("tone").value;
+ const kindSelect = document.getElementById("kind");
+ const toneSelect = document.getElementById("tone");
+ const kind = kindSelect.options[kindSelect.selectedIndex].textContent;
+ const tone = toneSelect.options[toneSelect.selectedIndex].textContent;
  const output = document.getElementById("output");
 
  if (!idea) {
