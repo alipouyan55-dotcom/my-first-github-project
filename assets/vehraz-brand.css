@@ -40,7 +40,7 @@ h1,h2,h3 { font-family:var(--font-fa); }
 .hero-app-icon-wrap::before {
   content: "";
   position: absolute;
-  width: min(250px, 62vw);
+  width: min(204px, 62vw);
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(22, 215, 160, .28), rgba(8, 127, 91, .12) 42%, transparent 72%);
@@ -68,5 +68,5 @@ h1,h2,h3 { font-family:var(--font-fa); }
 }
 @media(max-width:800px) {
   .hero-app-icon-wrap { min-height: 220px; margin: 14px auto 10px; }
-  .hero-app-icon { width: min(210px, 58vw); }
+  .hero-app-icon { width: min(204px, 58vw); }
 }
