@@ -1,3 +1,4 @@
+# Preview deployment uses the existing index.html and assets folder.
 name: VEHRAZ Preview
 
 on:
