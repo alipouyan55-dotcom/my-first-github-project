@@ -1,0 +1,23 @@
+/* VEHRAZ website identity layer */
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css');
+:root { --font-fa:'Sahel',Tahoma,sans-serif; --font-en:Inter,Arial,sans-serif; }
+html { scroll-padding-top:90px; }
+body { font-family:var(--font-fa); }
+h1,h2,h3,.logo { font-family:var(--font-fa); }
+.logo { display:flex; align-items:center; gap:11px; font-family:var(--font-en); font-size:20px; font-weight:750; letter-spacing:2px; }
+.logo-mark { width:42px; height:42px; object-fit:contain; filter:drop-shadow(0 0 12px #087f5b55); }
+.logo-word { color:#F4F7F5; }
+.logo-dot { color:var(--neon); }
+.hero-emblem-wrap { display:grid; place-items:center; min-height:205px; margin:34px auto 22px; }
+.hero-emblem { width:min(220px,58vw); height:auto; filter:drop-shadow(0 0 24px #087f5b55); }
+.visual { background:radial-gradient(ellipse at 50% 48%,#087f5b25,transparent 58%),linear-gradient(145deg,#172b25dd,#11171add); }
+.visual:before { display:none; }
+.visual-caption h3 { letter-spacing:.04em; }
+.founder-emblem-panel { display:grid; place-items:center; min-height:360px; padding:38px; background:radial-gradient(circle,#087f5b22,transparent 65%),var(--panel); }
+.founder-emblem-panel img { width:min(250px,75%); }
+.nav-actions { display:flex; align-items:center; gap:12px; }
+.card { min-height:220px; }
+.eyebrow { font-family:var(--font-en),var(--font-fa); }
+[dir="rtl"] body { font-family:var(--font-fa); }
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3 { letter-spacing:0; }
+@media(max-width:800px){ .logo-mark{width:36px;height:36px}.hero-emblem-wrap{min-height:170px;margin:22px auto 16px}.founder-emblem-panel{min-height:260px} }
