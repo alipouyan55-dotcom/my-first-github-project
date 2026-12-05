@@ -2,6 +2,7 @@
 @import url('https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css');
 :root { --font-fa:'Sahel',Tahoma,sans-serif; --font-en:Inter,Arial,sans-serif; }
 html { scroll-padding-top:90px; }
+.nav { position:relative; }
 body { font-family:var(--font-fa); }
 h1,h2,h3 { font-family:var(--font-fa); }
 .logo { display:flex; align-items:center; gap:11px; font-family:var(--font-en); font-size:20px; font-weight:750; letter-spacing:2px; }
