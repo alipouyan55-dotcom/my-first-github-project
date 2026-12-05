@@ -6,7 +6,8 @@ body { font-family:var(--font-fa); }
 h1,h2,h3,.logo { font-family:var(--font-fa); }
 .logo { display:flex; align-items:center; gap:11px; font-family:var(--font-en); font-size:20px; font-weight:750; letter-spacing:2px; }
 .logo-mark { width:42px; height:42px; object-fit:contain; filter:drop-shadow(0 0 12px #087f5b55); }
-.logo-word { color:#F4F7F5; }
+.logo .logo-word { color:#F4F7F5; }
+.logo .logo-dot { color:var(--neon); }
 .logo-dot { color:var(--neon); }
 .hero-emblem-wrap { display:grid; place-items:center; min-height:205px; margin:34px auto 22px; }
 .hero-emblem { width:min(220px,58vw); height:auto; filter:drop-shadow(0 0 24px #087f5b55); }
@@ -14,7 +15,7 @@ h1,h2,h3,.logo { font-family:var(--font-fa); }
 .visual:before { display:none; }
 .visual-caption h3 { letter-spacing:.04em; }
 .founder-emblem-panel { display:grid; place-items:center; min-height:360px; padding:38px; background:radial-gradient(circle,#087f5b22,transparent 65%),var(--panel); }
-.founder-emblem-panel img { width:min(250px,75%); }
+.founder-emblem-panel img { width:min(250px,75%); filter:drop-shadow(0 0 24px #087f5b55); }
 .nav-actions { display:flex; align-items:center; gap:12px; }
 .card { min-height:220px; }
 .eyebrow { font-family:var(--font-en),var(--font-fa); }
