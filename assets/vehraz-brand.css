@@ -29,3 +29,44 @@ h1,h2,h3 { font-family:var(--font-fa); }
  .nav-links.is-open{display:flex}
  .nav-links a{padding:7px 0}
 }
+
+/* Illuminated App Icon hero treatment */
+.hero-app-icon-wrap {
+  min-height: 270px;
+  margin: 22px auto 18px;
+  position: relative;
+  isolation: isolate;
+}
+.hero-app-icon-wrap::before {
+  content: "";
+  position: absolute;
+  width: min(250px, 62vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(22, 215, 160, .28), rgba(8, 127, 91, .12) 42%, transparent 72%);
+  filter: blur(24px);
+  z-index: -1;
+  animation: vehraz-halo 5s ease-in-out infinite;
+}
+.hero-app-icon {
+  width: min(250px, 62vw);
+  height: auto;
+  border-radius: 28px;
+  filter: drop-shadow(0 0 16px rgba(32, 230, 178, .2)) drop-shadow(0 18px 34px rgba(0, 0, 0, .48));
+  animation: vehraz-icon-float 6s ease-in-out infinite;
+}
+@keyframes vehraz-icon-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes vehraz-halo {
+  0%, 100% { opacity: .7; transform: scale(.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-app-icon, .hero-app-icon-wrap::before { animation: none; }
+}
+@media(max-width:800px) {
+  .hero-app-icon-wrap { min-height: 220px; margin: 14px auto 10px; }
+  .hero-app-icon { width: min(210px, 58vw); }
+}
