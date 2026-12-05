@@ -28,10 +28,10 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare static site
         run: |
-          touch .nojekyll
           mkdir -p preview
           cp index.html preview/index.html
-          cp -R fa assets preview/
+          cp -R assets preview/assets
+          touch preview/.nojekyll
       - name: Upload preview artifact
         uses: actions/upload-pages-artifact@v3
         with:
