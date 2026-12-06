@@ -9,6 +9,9 @@ h1,h2,h3 { font-family:var(--font-fa); }
 .logo-mark { width:54px; height:42px; object-fit:contain; filter:drop-shadow(0 0 12px #087f5b88) drop-shadow(0 0 3px #50d6a2aa); }
 .logo .logo-word { color:#F4F7F5; letter-spacing:2px; }
 .logo .logo-dot { color:var(--neon); margin-left:-9px; }
+.logo.is-persian { direction:ltr; gap:10px; }
+.logo.is-persian .logo-word { font-family:var(--font-fa), sans-serif; letter-spacing:0; font-size:21px; }
+.logo.is-persian .logo-dot { display:none; }
 .hero-emblem-wrap { display:grid; place-items:center; min-height:205px; margin:34px auto 22px; }
 .hero-emblem { width:min(220px,58vw); height:auto; filter:drop-shadow(0 0 24px #087f5b55); }
 .visual { background:radial-gradient(ellipse at 50% 48%,#087f5b25,transparent 58%),linear-gradient(145deg,#172b25dd,#11171add); }
