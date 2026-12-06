@@ -1,4 +1,3 @@
-# Preview deployment uses the existing index.html and assets folder.
 name: VEHRAZ Preview
 
 on:
@@ -20,24 +19,34 @@ jobs:
   deploy-preview:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}preview/
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout main site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-site
       - name: Checkout preview branch
         uses: actions/checkout@v4
+        with:
+          ref: vehraz-site-final-clean
+          path: preview-source
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Prepare static site
+      - name: Prepare main site and isolated preview
         run: |
-          mkdir -p preview
-          cp index.html preview/index.html
-          cp -R assets preview/assets
-          touch preview/.nojekyll
+          mkdir -p public/preview
+          cp -R main-site/. public/
+          cp preview-source/index.html public/preview/index.html
+          cp -R preview-source/assets public/preview/assets
+          touch public/.nojekyll
+          touch public/preview/.nojekyll
       - name: Upload preview artifact
         uses: actions/upload-pages-artifact@v3
         with:
           name: vehraz-preview-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ./preview
+          path: ./public
       - name: Deploy preview
         id: deployment
         uses: actions/deploy-pages@v4
