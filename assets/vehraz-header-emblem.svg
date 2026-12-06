@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="390 105 760 405" role="img" aria-labelledby="title"><title id="title">VEHRAZ illuminated silver V and architectural column emblem</title><image href="vehraz-hero-emblem.webp" x="0" y="0" width="1536" height="1024" preserveAspectRatio="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 90 400 340" role="img" aria-labelledby="title desc">
+<title id="title">VEHRAZ illuminated silver V emblem</title>
+<desc id="desc">A sculpted silver V enclosing an architectural column, with emerald edge lighting and glow.</desc>
+<defs>
+ <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".18" stop-color="#aebbc1"/><stop offset=".34" stop-color="#f8ffff"/><stop offset=".58" stop-color="#77878e"/><stop offset=".78" stop-color="#eef4f5"/><stop offset="1" stop-color="#89979c"/></linearGradient>
+ <linearGradient id="face" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#f8ffff"/><stop offset=".45" stop-color="#b9c5c9"/><stop offset="1" stop-color="#64747b"/></linearGradient>
+ <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a4ffe2"/><stop offset=".45" stop-color="#16d7a0"/><stop offset="1" stop-color="#007b63"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="11" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M92 138 L158 138 L256 353 L354 138 L420 138 L278 414 L234 414 Z" fill="#031012" stroke="#007b67" stroke-width="13" stroke-linejoin="round" filter="url(#glow)" opacity=".95"/>
+<path d="M88 128 L153 128 L256 346 L359 128 L424 128 L278 408 L234 408 Z" fill="none" stroke="url(#chrome)" stroke-width="30" stroke-linejoin="miter" filter="url(#shadow)"/>
+<path d="M88 128 L153 128 L256 346 L359 128 L424 128" fill="none" stroke="url(#emerald)" stroke-width="5" stroke-linejoin="miter" filter="url(#glow)"/>
+<path d="M176 112 L336 112 L320 140 L192 140 Z" fill="url(#face)" stroke="#f4ffff" stroke-opacity=".65" stroke-width="2"/>
+<path d="M193 158 L319 158 L305 183 L207 183 Z" fill="url(#face)" stroke="#dff9f3" stroke-opacity=".55" stroke-width="2"/>
+<path d="M211 199 L301 199 L289 221 L223 221 Z" fill="url(#face)" stroke="#dff9f3" stroke-opacity=".45" stroke-width="2"/>
+<path d="M226 235 L286 235 L286 326 L256 354 L226 326 Z" fill="url(#chrome)" stroke="#f3ffff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M239 244 V321 L249 332 V244 Z M253 244 V342 L256 345 L259 342 V244 Z M263 244 V332 L273 321 V244 Z" fill="#203b3d"/>
+<path d="M179 106 H333" stroke="#b8fff0" stroke-width="4" filter="url(#glow)"/>
+<circle cx="256" cy="106" r="8" fill="#aaffea" filter="url(#glow)"/>
+</svg>
