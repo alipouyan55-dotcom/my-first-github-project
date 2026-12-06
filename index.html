@@ -346,6 +346,21 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
   }
 }
  
+
+/* VEHRAZ social channels */
+.social-section{padding:72px 0 76px;background:linear-gradient(180deg,transparent,rgba(8,127,91,.07));border-top:1px solid var(--border)}
+.social-heading{text-align:center;max-width:680px;margin:0 auto 30px}
+.social-heading h2{font-size:clamp(26px,4vw,36px);margin:12px 0}
+.social-heading p{color:var(--muted);line-height:1.9;margin:0}
+.social-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.social-card{min-height:148px;padding:22px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(80,214,162,.22);border-radius:18px;background:linear-gradient(145deg,rgba(17,26,25,.92),rgba(9,13,18,.96));box-shadow:inset 0 1px rgba(255,255,255,.035);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.social-card:hover{transform:translateY(-4px);border-color:rgba(80,214,162,.55);box-shadow:0 12px 34px rgba(0,0,0,.2),0 0 22px rgba(8,127,91,.12)}
+.social-symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(8,127,91,.16);color:var(--neon);font-size:25px;font-weight:800}
+.social-name{font-weight:750;color:#eef5f1}
+.social-status{font-size:10px;letter-spacing:1.5px;color:var(--neon);opacity:.8}
+[dir="rtl"] .social-status{letter-spacing:0;font-size:12px}
+@media(max-width:700px){.social-section{padding:54px 0}.social-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.social-card{min-height:132px}}
+
 </style>
 <link rel="stylesheet" href="assets/vehraz-brand.css">
 <link rel="icon" type="image/svg+xml" href="assets/vehraz-header-emblem.svg">
@@ -586,6 +601,41 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font
  </div>
 </section>
 </main>
+
+
+<!-- VEHRAZ SOCIAL CHANNELS -->
+<section id="social-links" class="social-section">
+ <div class="container">
+  <div class="social-heading">
+   <div class="eyebrow" data-fa="همراه وهراز باشید" data-en="CONNECT WITH VEHRAZ">CONNECT WITH VEHRAZ</div>
+   <h2 data-fa="در دنیای دیجیتال کنار هم" data-en="Stay connected">Stay connected</h2>
+   <p data-fa="تازه‌ها، پروژه‌ها و ایده‌های وهراز را در کانال‌های رسمی دنبال کنید." data-en="Follow VEHRAZ for ideas, projects and updates across our official channels.">Follow VEHRAZ for ideas, projects and updates across our official channels.</p>
+  </div>
+  <div class="social-grid">
+   <div class="social-card">
+    <span class="social-symbol" aria-hidden="true">◎</span>
+    <span class="social-name">Instagram</span>
+    <span class="social-status" data-fa="به‌زودی" data-en="COMING SOON">COMING SOON</span>
+   </div>
+   <div class="social-card">
+    <span class="social-symbol" aria-hidden="true">➤</span>
+    <span class="social-name">Telegram</span>
+    <span class="social-status" data-fa="به‌زودی" data-en="COMING SOON">COMING SOON</span>
+   </div>
+   <div class="social-card">
+    <span class="social-symbol" aria-hidden="true">▶</span>
+    <span class="social-name">YouTube</span>
+    <span class="social-status" data-fa="به‌زودی" data-en="COMING SOON">COMING SOON</span>
+   </div>
+   <div class="social-card">
+    <span class="social-symbol" aria-hidden="true">in</span>
+    <span class="social-name">LinkedIn</span>
+    <span class="social-status" data-fa="به‌زودی" data-en="COMING SOON">COMING SOON</span>
+   </div>
+  </div>
+ </div>
+</section>
+<!-- END VEHRAZ SOCIAL CHANNELS -->
 
 <footer>
  <div class="container">
