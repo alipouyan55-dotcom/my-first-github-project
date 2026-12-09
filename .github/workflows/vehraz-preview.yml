@@ -1,0 +1,76 @@
+name: VEHRAZ Pages Deployment
+
+on:
+  push:
+    branches:
+      - main
+      - vehraz-site-final-clean
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vehraz-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}preview/
+    steps:
+      - name: Checkout main website
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          ref: main
+          path: main-site
+          persist-credentials: false
+
+      - name: Checkout VEHRAZ preview
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          ref: vehraz-site-final-clean
+          path: preview-source
+          persist-credentials: false
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+
+      - name: Validate website sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s main-site/index.html
+          test -d main-site/assets
+          test -s preview-source/index.html
+          test -d preview-source/assets
+
+      - name: Prepare production site and isolated preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public/assets public/preview/assets
+          cp main-site/index.html public/index.html
+          cp -R main-site/assets/. public/assets/
+          cp preview-source/index.html public/preview/index.html
+          cp -R preview-source/assets/. public/preview/assets/
+          touch public/.nojekyll
+          touch public/preview/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          name: vehraz-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ./public
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        with:
+          artifact_name: vehraz-pages-${{ github.run_id }}-${{ github.run_attempt }}
