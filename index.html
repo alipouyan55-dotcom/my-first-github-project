@@ -130,6 +130,69 @@ body{background:#03100f}
 }
 @media(prefers-reduced-motion:reduce){.hero-art,.hero-wordmark,.service-card{transition:none!important;transform:none!important}}
 
+
+/* Final responsive and interaction pass */
+html{scroll-padding-top:90px}body{min-width:320px}
+.header{position:absolute;inset:0 0 auto}.nav{min-height:82px}.brand{position:relative}.brand:after{display:none}
+.navlinks a{transition:color .25s ease}
+.lang,.menu,.hero-cta,.service-card,.project,.pillar,.truth-card,.principle{-webkit-tap-highlight-color:transparent}
+.hero{display:block;position:relative;min-height:clamp(820px,100svh,1120px);height:auto;padding:82px 0 210px;overflow:hidden}
+.hero-art{inset:-2%;background-position:center 52%;background-size:cover}
+.hero-center{inset:82px 0 238px;min-height:380px}.hero-wordmark{max-width:900px}.hero-category{line-height:1.8}
+.services-dock{position:absolute;left:50%;bottom:30px;z-index:5;transform:translateX(-50%);width:min(1440px,calc(100% - 64px));margin:0;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.service-card{min-width:0;min-height:136px;padding:14px 12px}.service-card strong{line-height:1.45}.service-card small{line-height:1.55}
+.scroll-cue{top:72%;bottom:auto;z-index:3}
+section:not(.hero){position:relative;scroll-margin-top:82px}.section-head{width:min(100%,760px)}
+.portfolio{grid-auto-columns:minmax(300px,1fr);grid-template-rows:repeat(2,minmax(220px,auto));min-height:490px}
+.project{display:flex;flex-direction:column;justify-content:flex-start}.project p{line-height:1.9}.project small{margin-top:auto}
+.pillar,.truth-card,.principle{height:100%}.studio{min-width:0}
+.contact .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:1px solid #50d6a277;border-radius:32px;background:#0d2923;color:#eafff8;transition:transform .25s,background .25s}
+.contact .btn:hover{transform:translateY(-3px);background:#10503e}
+.footer-inner{align-items:center}.footer-brand{flex-shrink:0}
+a:focus-visible,button:focus-visible{outline:2px solid #8fffe1;outline-offset:4px}
+[dir="rtl"] .navlinks,[dir="rtl"] .footer-inner,[dir="rtl"] .studio{direction:rtl}
+[dir="rtl"] .nav-caret{margin:0 4px 0 0}[dir="rtl"] .hero-wordmark,[dir="rtl"] .project{text-align:right}
+[dir="rtl"] .project small{align-self:flex-start}[dir="ltr"] .studio{direction:ltr}
+@media(max-width:1100px){
+ .nav{gap:16px}.navlinks{gap:clamp(10px,1.4vw,18px)}.navlinks a{font-size:12px}
+ .brand{min-width:170px}.brand .brand-symbol{width:54px;height:54px}
+ .services-dock{width:calc(100% - 40px);gap:9px}.service-card{min-height:128px;padding:12px 7px}
+ .service-icon{height:48px;font-size:40px}.service-card strong{font-size:12px}.service-card small{font-size:10px}
+ .portfolio{grid-auto-columns:minmax(270px,1fr)}
+}
+@media(max-width:760px){
+ .header{position:absolute}.nav{height:70px;min-height:70px}
+ .brand{min-width:0;height:60px;gap:7px}.brand .brand-symbol{width:45px;height:45px}
+ .brand-type strong{font-size:18px;letter-spacing:1.5px}.brand-type small{font-size:13px}
+ .navtools{gap:8px}.lang{width:40px;height:40px;padding:0}.menu{display:block;width:40px;height:40px;padding:0}
+ .navlinks{top:70px;left:12px;right:12px;max-height:calc(100svh - 90px);overflow:auto;border:1px solid #50d6a244;border-radius:16px;background:rgba(3,18,16,.97);backdrop-filter:blur(18px);padding:12px 18px;gap:0}
+ .navlinks a{padding:13px 10px;font-size:14px}
+ .hero{min-height:1000px;padding:70px 0 20px}.hero-art{inset:0;background-position:49% center;transform:none!important}
+ .hero-shade{background:linear-gradient(180deg,rgba(2,12,11,.34),rgba(2,12,11,.02) 28%,rgba(2,12,11,.18) 58%,rgba(2,12,11,.88) 100%)}
+ .hero-center{inset:94px 0 auto;height:365px;min-height:0;padding:12px}.hero-wordmark{width:94vw}
+ .hero-word{font-size:clamp(48px,12vw,76px)}.hero-persian{font-size:clamp(29px,8vw,38px)}
+ .hero-tagline{font-size:clamp(15px,4vw,19px);letter-spacing:.04em}.hero-category{font-size:9px;letter-spacing:.1em}
+ .hero-cta{margin-top:20px;padding:10px 22px;font-size:13px}.scroll-cue{top:54%;font-size:9px}
+ .services-dock{position:absolute;left:50%;bottom:18px;width:calc(100% - 28px);grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .service-card{min-height:106px;padding:9px 5px}.service-card:last-child{grid-column:1/-1;min-height:92px}
+ .service-icon{height:34px;font-size:31px}.service-card strong{font-size:12px}.service-card small{font-size:10px}
+ section:not(.hero){padding:68px 0}
+ .portfolio{grid-auto-flow:column;grid-auto-columns:minmax(82vw,1fr);grid-template-rows:auto;min-height:0;gap:12px;padding-bottom:16px}
+ .project,.project.tall,.project:not(.tall){min-height:260px;padding:22px}.project.tall{grid-row:auto}
+ .pillars{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pillar{padding:18px}
+ .studio{grid-template-columns:1fr;padding:24px;gap:18px}.principles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .truth-grid{grid-template-columns:1fr}.contact{padding:42px 18px}
+ .footer-inner{justify-content:center;text-align:center}
+}
+@media(max-width:430px){
+ .hero{min-height:1040px}.hero-center{height:345px}.hero-word{font-size:clamp(45px,12.5vw,62px)}
+ .hero-category{letter-spacing:.04em}.services-dock{gap:7px}
+ .service-card{min-height:102px}.service-card:last-child{min-height:88px}
+ .pillars,.principles{grid-template-columns:1fr}.project,.project.tall,.project:not(.tall){min-height:280px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-art,.hero-wordmark,.service-card,.project,.pillar,.truth-card,.principle,.contact .btn{transition:none!important;transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -178,7 +241,8 @@ body{background:#03100f}
 <script>
 let lang="en";const langBtn=document.getElementById("langBtn"),nav=document.getElementById("navlinks"),menuBtn=document.getElementById("menuBtn");
 function setLang(next){lang=next;document.documentElement.lang=next;document.documentElement.dir=next==="fa"?"rtl":"ltr";document.querySelectorAll("[data-fa]").forEach(el=>{const value=el.dataset[next];if(value!==undefined)el.innerHTML=value});langBtn.textContent=next==="fa"?"EN":"FA";menuBtn.setAttribute("aria-label",next==="fa"?"باز کردن منو":"Open menu")}
-langBtn.addEventListener("click",()=>setLang(lang==="fa"?"en":"fa"));menuBtn.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));menuBtn.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.textContent="☰"}));
+setLang("en");
+langBtn.addEventListener("click",()=>setLang(lang==="fa"?"en":"fa"));menuBtn.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));menuBtn.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.textContent="☰"}));document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav.classList.contains("open")){nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.textContent="☰";menuBtn.focus()}});
 const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;const reveals=document.querySelectorAll(".reveal");if(!reduce&&"IntersectionObserver"in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -35px 0px"});reveals.forEach(el=>io.observe(el))}else reveals.forEach(el=>el.classList.add("visible"));
 const fill=document.querySelector(".progress span");let ticking=false;function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?scrollY/max:0;fill.style.transform="scaleX("+Math.max(0,Math.min(1,p))+")";ticking=false}addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});onScroll();
 const hero=document.querySelector(".hero"),heroArt=document.querySelector(".hero-art"),heroWordmark=document.querySelector(".hero-wordmark");
