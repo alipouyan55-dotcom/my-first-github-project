@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,36 +34,87 @@ section{padding:94px 0}.section-head{text-align:center;max-width:720px;margin:0 
 @media(max-width:430px){.hero-content{padding:18px 14px 28px}.hero-mark{width:76%;max-height:110px}.hero-actions .btn{width:100%}.services{grid-template-columns:1fr}.service:last-child{grid-column:auto}.service{min-height:0}.pillars{grid-template-columns:1fr}.navtools{gap:6px}.lang{padding:7px 10px}.brand img{width:138px}.hero{min-height:690px}.hero-mark{width:82%}.globe{width:130px}.scroll-cue{bottom:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 [dir=ltr] body{font-family:"DM Sans",sans-serif}[dir=ltr] .hero h1{letter-spacing:-1px}[dir=ltr] .service p,[dir=ltr] .project p,[dir=ltr] .pillar p,[dir=ltr] .studio p{line-height:1.85}[dir=ltr] .navlinks a:after{right:0;left:0}[dir=ltr] .project.tall:before{left:auto;right:8%}
+
+/* VEHRAZ approved cinematic homepage direction */
+:root{--max:1500px;--teal:#42e5c1;--deep:#087f68;--ink:#f4faf8}
+body{background:#03100f}
+.header{position:absolute;top:0;left:0;right:0;z-index:30;background:linear-gradient(180deg,rgba(1,10,9,.92),rgba(1,10,9,.5));border-bottom:1px solid rgba(123,245,219,.18);backdrop-filter:blur(14px)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.brand{display:flex;align-items:center;width:170px;height:76px;overflow:hidden}
+.brand img{width:160px;height:76px;object-fit:contain;object-position:left center;filter:drop-shadow(0 0 12px #00cda455)}
+.navlinks{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.1vw,38px);flex:1}
+.navlinks a{font:500 14px/1.2 "DM Sans","Vazirmatn",sans-serif;color:#e5efeb;white-space:nowrap;position:relative;padding:15px 0}
+.navlinks a:after{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:#48e5c0;transform:scaleX(0);transition:transform .3s}
+.navlinks a:hover:after,.navlinks a.active:after{transform:scaleX(1)}
+.navlinks a.active{color:#56e8c5}
+.nav-caret{color:#8cebd4;margin-left:4px}
+.navtools{display:flex;align-items:center;gap:14px}
+.globe-symbol{font-size:26px;color:#e8f8f2}
+.lang{border:1px solid #65d8be55;border-radius:50%;width:43px;height:43px;background:#09201d;color:#eafff8;font:600 12px "DM Sans";cursor:pointer}
+.menu{display:none}
+.hero{height:100svh;min-height:820px;position:relative;overflow:hidden;isolation:isolate;padding-top:82px;background:#061412}
+.hero-art{position:absolute;inset:-1.5%;z-index:-3;background-image:url("assets/vehraz-approved-home-hero.svg");background-position:center 52%;background-size:cover;transform:translate3d(var(--mx,0),var(--my,0),0) scale(1.035);transition:transform .22s ease-out;will-change:transform}
+.hero-art>*{display:none!important}
+.hero-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(1,10,9,.08),rgba(1,10,9,.12) 48%,rgba(1,10,9,.08)),linear-gradient(180deg,rgba(1,10,9,.32),transparent 25%,rgba(1,10,9,.05) 60%,rgba(1,10,9,.7) 100%)}
+.hero-center{position:absolute;inset:82px 0 215px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.hero-wordmark{width:min(760px,88vw);transform:translate3d(var(--cx,0),var(--cy,0),0);text-shadow:0 6px 24px #000b}
+.hero-word{font:700 clamp(58px,7vw,112px)/.98 "DM Sans",sans-serif;letter-spacing:.045em;color:#f0f3ed;background:linear-gradient(180deg,#fff 5%,#d9ddd7 50%,#87958f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 5px 2px #00100f) drop-shadow(0 0 16px #32dfbd55)}
+.hero-persian{font:800 clamp(30px,3.2vw,48px)/1.35 "Vazirmatn",sans-serif;color:#f5f4ed;letter-spacing:.08em;text-shadow:0 4px 12px #000}
+.hero-tagline{font:400 clamp(18px,2vw,29px)/1.4 "DM Sans",sans-serif;letter-spacing:.17em;color:#eaf3ef;margin-top:12px}
+.hero-tagline span{color:#54e5c3}
+.hero-category{font:500 13px "DM Sans",sans-serif;letter-spacing:.34em;color:#d9e8e2;margin-top:18px}
+.hero-cta{display:inline-flex;align-items:center;gap:18px;margin-top:26px;padding:12px 30px;border:1px solid #4ee7c4;border-radius:32px;background:rgba(2,31,27,.56);box-shadow:0 0 20px #28d6b955,inset 0 0 14px #28d6b922;font:600 15px "DM Sans",sans-serif;color:#f5fffb;transition:.25s}
+.hero-cta:hover{background:#0d9e80;box-shadow:0 0 32px #36e9c5aa;transform:translateY(-3px)}
+.hero-cta span{font-size:24px;color:#64f3d0}
+.scroll-cue{position:absolute;bottom:188px;left:50%;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;gap:7px;color:#d8e9e3;font:500 10px "DM Sans",sans-serif;letter-spacing:.12em;text-shadow:0 2px 6px #000}
+.mouse{width:19px;height:34px;border:1.5px solid #d5f3e9;border-radius:12px;position:relative}
+.mouse:after{content:"";position:absolute;top:6px;left:7px;width:3px;height:7px;border-radius:3px;background:#a5ffe6;animation:wheel 1.5s infinite}
+.scroll-arrow{font-size:22px;line-height:10px;color:#a6f6e2}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+.services-dock{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);width:min(1510px,calc(100% - 92px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;z-index:4}
+.service-card{min-height:148px;padding:13px 10px 12px;border:1px solid rgba(83,241,207,.65);border-radius:13px;background:linear-gradient(145deg,rgba(3,36,32,.78),rgba(3,17,17,.88));box-shadow:0 8px 26px #0008,inset 0 0 22px #36d8b51a,0 0 12px #2ce3bd22;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:5px;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s,box-shadow .3s}
+.service-card:hover{transform:translateY(-9px);border-color:#a1ffe7;box-shadow:0 14px 34px #0009,inset 0 0 24px #36d8b52b,0 0 24px #2ce3bd66}
+.service-icon{height:62px;display:flex;align-items:center;justify-content:center;color:#5df2d0;text-shadow:0 0 15px #25e7c2,0 0 28px #25e7c2;font-size:48px;line-height:1}
+.chip-icon{font-size:52px;transform:rotate(45deg)}
+.web-icon{font-size:55px}
+.lab-icon{font:700 56px "DM Sans";color:#e3f6ed}
+.learn-icon{font-size:54px}
+.ops-icon{font-size:49px}
+.service-card strong{font:600 15px/1.3 "DM Sans","Vazirmatn",sans-serif;color:#f7fbf9}
+.service-card small{font:400 12px/1.3 "DM Sans","Vazirmatn",sans-serif;color:#c1d5cd}
+@media(max-width:1100px){.navlinks{gap:14px}.navlinks a{font-size:12px}.brand{width:125px}.brand img{width:125px}.services-dock{width:calc(100% - 42px);gap:10px}.service-card{min-height:135px}.service-card strong{font-size:13px}.service-icon{height:52px;font-size:42px}}
+@media(max-width:760px){.nav{height:70px}.brand{width:112px;height:65px}.brand img{width:112px;height:65px}.globe-symbol{display:none}.menu{display:block;border:1px solid #65d8be55;border-radius:50%;width:42px;height:42px;background:#09201d;color:#eafff8;font-size:20px}.navlinks{display:none;position:absolute;top:70px;left:12px;right:12px;padding:14px;background:#061714f5;border:1px solid #3bbaa055;border-radius:14px;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:12px 16px;font-size:14px}.hero{height:auto;min-height:920px;padding-top:70px}.hero-art{background-position:46% center}.hero-shade{background:linear-gradient(180deg,#03100f55 0%,transparent 35%,#03100f55 70%,#03100fee 100%)}.hero-center{inset:95px 0 auto;height:420px;padding:16px}.hero-wordmark{width:95vw}.hero-word{font-size:clamp(48px,13vw,74px)}.hero-persian{font-size:30px}.hero-tagline{font-size:16px;letter-spacing:.09em}.hero-category{font-size:9px;letter-spacing:.18em}.hero-cta{margin-top:20px;font-size:13px}.scroll-cue{bottom:330px}.services-dock{bottom:22px;width:calc(100% - 26px);grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.service-card{min-height:108px;padding:9px 5px}.service-card:last-child{grid-column:1/-1;min-height:92px}.service-icon{height:36px;font-size:32px}.service-card strong{font-size:12px}.service-card small{font-size:10px}}
+@media(max-width:390px){.hero{min-height:980px}.services-dock{gap:7px}.service-card{min-height:104px}.hero-category{letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.hero-art,.service-card,.hero-cta{transition:none!important}.mouse:after{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"><span></span></div>
 <header class="header"><div class="wrap nav">
-<a class="brand" href="#home" aria-label="VEHRAZ"><img src="assets/vehraz-hero-emblem.webp" alt="VEHRAZ | وهراز"></a>
+<a class="brand" href="#home" aria-label="VEHRAZ"><img src="assets/vehraz-hero-emblem.webp" alt="VEHRAZ official logo"></a>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-<a href="#home" class="active" data-fa="خانه" data-en="Home">خانه</a><a href="#services" data-fa="خدمات" data-en="Services">خدمات</a><a href="#work" data-fa="نمونه‌کارها" data-en="Portfolio">نمونه‌کارها</a><a href="#studio" data-fa="درباره وهراز" data-en="About">درباره وهراز</a><a href="#knowledge" data-fa="دانش و یادگیری" data-en="Knowledge Hub">دانش و یادگیری</a><a href="#contact" data-fa="ارتباط" data-en="Contact">ارتباط</a>
-</nav>
-<div class="navtools"><button class="lang" id="langBtn" type="button">EN</button><button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-label="باز کردن منو">☰</button></div>
-</div></header>
+<a href="#home" class="active" data-fa="خانه" data-en="Home">Home</a><a href="#services" data-fa="خدمات" data-en="Services">Services <span class="nav-caret">⌄</span></a><a href="#studio" data-fa="درباره ما" data-en="About">About</a><a href="#work" data-fa="نمونه‌کارها" data-en="Portfolio">Portfolio</a><a href="#knowledge" data-fa="دانش و یادگیری" data-en="Knowledge Hub">Knowledge Hub <span class="nav-caret">⌄</span></a><a href="#contact" data-fa="ارتباط" data-en="Contact">Contact</a>
+</nav><div class="navtools"><span class="globe-symbol" aria-hidden="true">◎</span><button class="lang" id="langBtn" type="button">FA</button><button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-label="Open menu">☰</button></div></div></header>
 <main>
 <section class="hero" id="home">
-<div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="mountains"></div><div class="horizon"></div><div class="ruins"></div><div class="city"><i style="--h:42%"></i><i style="--h:66%"></i><i style="--h:50%"></i><i style="--h:82%"></i><i style="--h:57%"></i><i style="--h:94%"></i><i style="--h:61%"></i><i style="--h:72%"></i><i style="--h:48%"></i><i style="--h:88%"></i><i style="--h:54%"></i><i style="--h:70%"></i><i style="--h:45%"></i><i style="--h:80%"></i></div><div class="tower"></div><div class="globe"><div class="orbit"></div><div class="orbit two"></div><b></b></div></div>
-<div class="wrap"><div class="hero-content reveal">
-<img class="hero-mark" src="assets/vehraz-hero-emblem.webp" alt="لوگوی رسمی وهراز">
-<div class="eyebrow" data-fa="استودیوی فناوری و خدمات دیجیتال" data-en="TECHNOLOGY & DIGITAL SERVICES STUDIO">استودیوی فناوری و خدمات دیجیتال</div>
-<h1 data-fa="آینده را فقط تصور نمی‌کنیم؛ <span>می‌سازیم.</span>" data-en="We don't just imagine the future. <span>We build it.</span>">آینده را فقط تصور نمی‌کنیم؛ <span>می‌سازیم.</span></h1>
-<p data-fa="از طراحی وب و راهکارهای هوشمند تا تجربه‌های خلاق دیجیتال؛ ایده‌ها را به ابزارها و محصولاتی کاربردی، قابل توسعه و ماندگار تبدیل می‌کنیم." data-en="From web development and intelligent solutions to creative digital experiences, we turn ideas into useful, scalable and lasting products.">از طراحی وب و راهکارهای هوشمند تا تجربه‌های خلاق دیجیتال؛ ایده‌ها را به ابزارها و محصولاتی کاربردی، قابل توسعه و ماندگار تبدیل می‌کنیم.</p>
-<div class="hero-actions"><a class="btn primary" href="#services" data-fa="کاوش خدمات وهراز ←" data-en="Explore VEHRAZ →">کاوش خدمات وهراز ←</a><a class="btn ghost" href="#work" data-fa="دیدن مسیر و نمونه‌کارها" data-en="Explore our work">دیدن مسیر و نمونه‌کارها</a></div>
+<div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="mountains"></div><div class="horizon"></div><div class="ruins"></div><div class="city"></div><div class="tower"></div><div class="globe"><div class="orbit"></div><div class="orbit two"></div><b></b></div></div>
+<div class="hero-shade" aria-hidden="true"></div>
+<div class="hero-center">
+<div class="hero-wordmark" aria-label="VEHRAZ">
+<div class="hero-word">VEHRAZ</div><div class="hero-persian">وهراز</div>
+<div class="hero-tagline">Beyond Ideas. Into <span>Intelligence.</span></div>
+<div class="hero-category">AI&nbsp; · &nbsp;TECHNOLOGY&nbsp; · &nbsp;DIGITAL SOLUTIONS</div>
+<a class="hero-cta" href="#services" data-fa="جهان وهراز را کشف کنید" data-en="Explore Our World">Explore Our World <span>›</span></a>
 </div></div>
-<div class="scroll-cue"><span class="mouse"></span><span data-fa="برای کشف بیشتر اسکرول کنید" data-en="SCROLL TO EXPLORE">برای کشف بیشتر اسکرول کنید</span></div>
+<div class="scroll-cue"><span class="mouse"></span><span data-fa="برای کشف بیشتر اسکرول کنید" data-en="SCROLL DOWN">SCROLL DOWN</span><span class="scroll-arrow">⌄</span></div>
+<div class="services-dock" id="services">
+<a class="service-card" href="#work"><span class="service-icon chip-icon">▦</span><strong data-fa="راهکارهای هوش مصنوعی" data-en="AI Solutions">AI Solutions</strong><small data-fa="هوشمندتر، در کنار هم." data-en="Smarter. Together.">Smarter. Together.</small></a>
+<a class="service-card" href="#work"><span class="service-icon web-icon">◉</span><strong data-fa="طراحی و توسعه وب‌سایت" data-en="Website Development">Website Development</strong><small data-fa="بدون محدودیت بسازید." data-en="Build Without Limits.">Build Without Limits.</small></a>
+<a class="service-card" href="#studio"><span class="service-icon lab-icon">Ⅴ</span><strong data-fa="آزمایشگاه طراحی وهراز" data-en="VEHRAZ Design Lab">VEHRAZ Design Lab</strong><small data-fa="خلق کنید. الهام ببخشید." data-en="Create. Inspire.">Create. Inspire.</small></a>
+<a class="service-card" href="#knowledge"><span class="service-icon learn-icon">✧</span><strong data-fa="یادگیری و دانش" data-en="Learning & Knowledge">Learning & Knowledge</strong><small data-fa="یاد بگیرید. رشد کنید." data-en="Learn. Grow.">Learn. Grow.</small></a>
+<a class="service-card" href="#approach"><span class="service-icon ops-icon">⚙</span><strong data-fa="عملیات دیجیتال" data-en="Digital Operations">Digital Operations</strong><small data-fa="خودکارسازی. بهینه‌سازی." data-en="Automate. Optimize.">Automate. Optimize.</small></a>
+</div>
 </section>
-<div class="services-band" id="services"><div class="wrap"><div class="services">
-<article class="service reveal"><span class="number">01 / AI</span><span class="icon">✧</span><h3 data-fa="راهکارهای هوش مصنوعی" data-en="AI Solutions">راهکارهای هوش مصنوعی</h3><p data-fa="ابزارهای هوشمند، دستیارها و کاربردهای عملی AI." data-en="Intelligent tools, assistants and practical AI applications.">ابزارهای هوشمند، دستیارها و کاربردهای عملی AI.</p></article>
-<article class="service reveal"><span class="number">02 / WEB</span><span class="icon">⌘</span><h3 data-fa="طراحی و توسعه وب" data-en="Website Development">طراحی و توسعه وب</h3><p data-fa="وب‌سایت‌های حرفه‌ای، وب‌اپلیکیشن و تجربه کاربری." data-en="Professional websites, web apps and user experiences.">وب‌سایت‌های حرفه‌ای، وب‌اپلیکیشن و تجربه کاربری.</p></article>
-<article class="service reveal"><span class="number">03 / DESIGN</span><span class="icon">◇</span><h3 data-fa="VEHRAZ Design Lab" data-en="VEHRAZ Design Lab">VEHRAZ Design Lab</h3><p data-fa="هویت بصری، طراحی دیجیتال و تولید خلاقانه." data-en="Visual identity, digital design and creative production.">هویت بصری، طراحی دیجیتال و تولید خلاقانه.</p></article>
-<article class="service reveal"><span class="number">04 / LEARN</span><span class="icon">⌁</span><h3 data-fa="دانش و یادگیری" data-en="Learning & Knowledge">دانش و یادگیری</h3><p data-fa="آموزش کاربردی و استفاده آگاهانه از فناوری." data-en="Practical learning and informed use of technology.">آموزش کاربردی و استفاده آگاهانه از فناوری.</p></article>
-<article class="service reveal"><span class="number">05 / FLOW</span><span class="icon">⤳</span><h3 data-fa="عملیات و اتوماسیون دیجیتال" data-en="Digital Operations">عملیات و اتوماسیون دیجیتال</h3><p data-fa="اتصال سرویس‌ها، گردش‌کار و مدیریت هوشمند." data-en="Connected services, workflows and intelligent operations.">اتصال سرویس‌ها، گردش‌کار و مدیریت هوشمند.</p></article>
-</div></div></div>
 <section class="alt" id="work"><div class="wrap"><div class="section-head reveal"><div class="eyebrow" data-fa="نمونه‌کارها و تجربه‌ها" data-en="SELECTED WORK & EXPERIMENTS">نمونه‌کارها و تجربه‌ها</div><h2 data-fa="ایده‌ها را به <span>تجربه‌های واقعی</span> تبدیل می‌کنیم." data-en="Turning ideas into <span>real experiences.</span>">ایده‌ها را به <span>تجربه‌های واقعی</span> تبدیل می‌کنیم.</h2><p data-fa="این بخش با پروژه‌های واقعی و مطالعات موردی تأییدشده تکمیل می‌شود؛ نمونه‌های آزمایشی نیز شفاف برچسب‌گذاری خواهند شد." data-en="This portfolio grows with real projects and approved case studies. Experiments are clearly identified.">این بخش با پروژه‌های واقعی و مطالعات موردی تأییدشده تکمیل می‌شود؛ نمونه‌های آزمایشی نیز شفاف برچسب‌گذاری خواهند شد.</p></div>
 <div class="portfolio">
 <article class="project tall reveal"><span class="tag">DIGITAL EXPERIENCE / 01</span><h3 data-fa="خودِ وهراز؛ نخستین تجربه زنده" data-en="VEHRAZ: our first live case study">خودِ وهراز؛ نخستین تجربه زنده</h3><p data-fa="ساخت خانه دیجیتال دوزبانه با هویت اختصاصی، معماری اطلاعات روشن و تعاملات هدفمند." data-en="A bilingual digital home with a distinct identity, clear information architecture and purposeful interactions.">ساخت خانه دیجیتال دوزبانه با هویت اختصاصی، معماری اطلاعات روشن و تعاملات هدفمند.</p><small data-fa="پروژه داخلی در حال توسعه" data-en="INTERNAL PROJECT / IN DEVELOPMENT">پروژه داخلی در حال توسعه</small></article>
@@ -81,7 +132,7 @@ section{padding:94px 0}.section-head{text-align:center;max-width:720px;margin:0 
 </main>
 <footer class="footer"><div class="wrap footer-inner"><img class="footer-logo" src="assets/vehraz-hero-emblem.webp" alt="VEHRAZ"><span data-fa="استودیوی فناوری و خدمات دیجیتال | فراتر از ایده‌ها، به‌سوی هوشمندی" data-en="Technology & Digital Services Studio | Beyond Ideas. Into Intelligence.">استودیوی فناوری و خدمات دیجیتال | فراتر از ایده‌ها، به‌سوی هوشمندی</span><span>© 2026 VEHRAZ</span></div></footer>
 <script>
-let lang="fa";const langBtn=document.getElementById("langBtn"),nav=document.getElementById("navlinks"),menuBtn=document.getElementById("menuBtn");
+let lang="en";const langBtn=document.getElementById("langBtn"),nav=document.getElementById("navlinks"),menuBtn=document.getElementById("menuBtn");
 function setLang(next){lang=next;document.documentElement.lang=next;document.documentElement.dir=next==="fa"?"rtl":"ltr";document.querySelectorAll("[data-fa]").forEach(el=>{const value=el.dataset[next];if(value!==undefined)el.innerHTML=value});langBtn.textContent=next==="fa"?"EN":"FA";menuBtn.setAttribute("aria-label",next==="fa"?"باز کردن منو":"Open menu")}
 langBtn.addEventListener("click",()=>setLang(lang==="fa"?"en":"fa"));menuBtn.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));menuBtn.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.textContent="☰"}));
 const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;const reveals=document.querySelectorAll(".reveal");if(!reduce&&"IntersectionObserver"in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -35px 0px"});reveals.forEach(el=>io.observe(el))}else reveals.forEach(el=>el.classList.add("visible"));
