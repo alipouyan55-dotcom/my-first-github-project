@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#03100f"/><stop offset=".42" stop-color="#0b302e"/><stop offset=".72" stop-color="#c17d50"/><stop offset="1" stop-color="#071918"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff0bd"/><stop offset=".12" stop-color="#f2ba79" stop-opacity=".85"/><stop offset="1" stop-color="#d58a55" stop-opacity="0"/></radialGradient>
+ <linearGradient id="stone" x2=".8" y2="1"><stop stop-color="#f0d3a0"/><stop offset=".25" stop-color="#b58c5b"/><stop offset=".62" stop-color="#68513a"/><stop offset="1" stop-color="#202522"/></linearGradient>
+ <linearGradient id="stoneLight" x2="1" y2="1"><stop stop-color="#f2d6a5"/><stop offset=".45" stop-color="#98744b"/><stop offset="1" stop-color="#2c3029"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#1b6c61" stop-opacity=".8"/><stop offset="1" stop-color="#061716" stop-opacity=".95"/></linearGradient>
+ <linearGradient id="teal" x2="0" y2="1"><stop stop-color="#a1ffe7"/><stop offset=".4" stop-color="#25c6a5"/><stop offset="1" stop-color="#07594f"/></linearGradient>
+ <radialGradient id="globe"><stop stop-color="#5af5d5" stop-opacity=".25"/><stop offset=".72" stop-color="#0a9c8b" stop-opacity=".1"/><stop offset="1" stop-color="#05201f" stop-opacity="0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+ <pattern id="windows" width="24" height="28" patternUnits="userSpaceOnUse"><rect x="7" y="7" width="5" height="10" rx="1" fill="#61e9c5" opacity=".58"/></pattern>
+</defs>
+<rect width="1800" height="1000" fill="url(#sky)"/>
+<ellipse cx="900" cy="575" rx="520" ry="260" fill="url(#sun)" filter="url(#blur)"/>
+<circle cx="895" cy="555" r="66" fill="#f3c58d" opacity=".7" filter="url(#blur)"/>
+<path d="M0 590L110 500 205 545 340 430 470 550 610 455 740 565 900 440 1030 545 1160 430 1320 560 1460 440 1610 530 1800 430V760H0Z" fill="#132c2b"/>
+<path d="M0 650L180 540 310 620 460 520 620 635 800 520 980 645 1130 540 1320 640 1480 530 1640 620 1800 520V790H0Z" fill="#0b2524"/>
+<path d="M0 720Q400 660 800 720T1800 690V1000H0Z" fill="#071615"/>
+<!-- distant future city -->
+<g opacity=".95">
+ <path d="M600 710V560h42v150m16 0V500h54v210m18 0V585h38v125m16 0V460h60v250m18 0V535h46v175m16 0V420h62v290m18 0V520h50v190m18 0V575h42v135m16 0V485h64v225m20 0V555h42v155m18 0V440h58v270m20 0V520h48v190m20 0V590h38v120" fill="url(#glass)" stroke="#2aa48f" stroke-opacity=".48" stroke-width="2"/>
+ <path d="M600 560h42v150h-42zm58-60h54v210h-54zm92 85h38v125h-38zm54-125h60v250h-60zm78 75h46v175h-46zm62-115h62v290h-62zm80 100h50v190h-50zm68 55h42v135h-42zm58-90h64v225h-64zm84 70h42v155h-42zm60-115h58v270h-58zm78 80h48v190h-48zm68 70h38v120h-38z" fill="url(#windows)" opacity=".55"/>
+ <path d="M1230 420l-10 290m-6-290h12m-6-35v35" stroke="#52d9bb" stroke-width="4" filter="url(#glow)"/>
+</g>
+<!-- bridge and water -->
+<path d="M500 760Q930 690 1320 760T1800 740" fill="none" stroke="#38c9ad" stroke-width="5" opacity=".65" filter="url(#glow)"/>
+<path d="M520 770Q930 710 1320 770T1800 750" fill="none" stroke="#b0ffe7" stroke-width="2" opacity=".55"/>
+<path d="M0 820Q420 770 800 820T1800 800V1000H0Z" fill="#061414"/>
+<path d="M500 840Q900 810 1300 850T1800 835" fill="none" stroke="#1b9b87" stroke-width="3" opacity=".4"/>
+<path d="M700 885Q980 860 1260 890M900 930Q1120 910 1430 932" stroke="#53e0c2" stroke-width="2" opacity=".25"/>
+<!-- Persepolis columns left -->
+<g transform="translate(-35 160)">
+ <g opacity=".96">
+  <path d="M35 220L60 125 86 220Z" fill="url(#stoneLight)" stroke="#f0c98e" stroke-width="4"/>
+  <rect x="30" y="218" width="62" height="42" fill="url(#stone)" stroke="#d7b27c" stroke-width="3"/>
+  <rect x="39" y="260" width="44" height="470" fill="url(#stone)" stroke="#b48b59" stroke-width="3"/>
+  <path d="M25 730h72v24H25z" fill="#98734c"/>
+  <path d="M135 210l30-112 30 112Z" fill="url(#stoneLight)" stroke="#edc68d" stroke-width="4"/>
+  <rect x="126" y="208" width="78" height="45" fill="url(#stone)" stroke="#d7b27c" stroke-width="3"/>
+  <rect x="139" y="253" width="52" height="490" fill="url(#stone)" stroke="#b48b59" stroke-width="3"/>
+  <path d="M128 742h74v25h-74z" fill="#98734c"/>
+  <path d="M255 220l30-115 30 115Z" fill="url(#stoneLight)" stroke="#edc68d" stroke-width="4"/>
+  <rect x="246" y="218" width="78" height="45" fill="url(#stone)" stroke="#d7b27c" stroke-width="3"/>
+  <rect x="259" y="263" width="52" height="480" fill="url(#stone)" stroke="#b48b59" stroke-width="3"/>
+  <path d="M248 742h74v25h-74z" fill="#98734c"/>
+  <path d="M375 228l30-118 30 118Z" fill="url(#stoneLight)" stroke="#edc68d" stroke-width="4"/>
+  <rect x="366" y="226" width="78" height="45" fill="url(#stone)" stroke="#d7b27c" stroke-width="3"/>
+  <rect x="379" y="271" width="52" height="472" fill="url(#stone)" stroke="#b48b59" stroke-width="3"/>
+  <path d="M368 742h74v25h-74z" fill="#98734c"/>
+  <path d="M15 130H455M15 770H455" stroke="#e1bd89" stroke-width="12" opacity=".6"/>
+  <path d="M42 300h50m47 0h65m49 0h77m49 0h66M42 390h50m47 0h65m49 0h77m49 0h66" stroke="#ead1a8" stroke-width="5" opacity=".35"/>
+ </g>
+</g>
+<!-- winged bull / lamassu inspired guardian -->
+<g transform="translate(90 470)">
+ <ellipse cx="250" cy="365" rx="260" ry="42" fill="#020b0a" opacity=".7" filter="url(#blur)"/>
+ <path d="M80 270Q-10 150 45 45Q155 85 210 210Q270 80 385 65Q430 190 325 300L300 390H120Z" fill="url(#stoneLight)" stroke="#e6c18a" stroke-width="7"/>
+ <path d="M145 260Q80 125 90 80Q180 140 220 270M265 260Q340 125 385 95Q370 205 305 300" fill="none" stroke="#e7c28e" stroke-width="17" opacity=".8"/>
+ <path d="M150 140Q175 35 260 40Q350 50 350 165L325 270H155Z" fill="url(#stone)" stroke="#e9c58f" stroke-width="7"/>
+ <path d="M165 125Q195 25 245 18Q310 30 340 120L310 145H180Z" fill="#c19a67" stroke="#f0d1a0" stroke-width="5"/>
+ <path d="M185 90l-32-65 58 34m100 28 40-68-65 40" fill="url(#stoneLight)" stroke="#e9c58f" stroke-width="7"/>
+ <path d="M180 185Q245 225 320 180M205 245l55 20 55-20" stroke="#302a21" stroke-width="8" fill="none"/>
+ <circle cx="205" cy="145" r="11" fill="#171c18"/><circle cx="300" cy="145" r="11" fill="#171c18"/>
+ <path d="M235 160l25 35 25-35" fill="#8d6a45" stroke="#e8c28b" stroke-width="5"/>
+ <path d="M130 300Q250 350 360 300L340 405H145Z" fill="url(#stone)" stroke="#d6b17c" stroke-width="6"/>
+ <path d="M170 325h170M185 355h140" stroke="#e5c28e" stroke-width="7" opacity=".6"/>
+ <path d="M100 405h290v28H100z" fill="#9b754a"/>
+</g>
+<!-- seated explorer silhouette -->
+<g transform="translate(470 650)" fill="#081110" stroke="#152321" stroke-width="5">
+ <path d="M70 85q-18-60 12-98 30-28 55 4 22 30 5 70l-10 28z"/>
+ <path d="M92 25q-65 15-90 95l-10 50h100l45-85z"/>
+ <path d="M75 145q55-20 112 18l65 58-30 20-88-45-72 0z"/>
+ <path d="M15 165q-35 45-18 83l92 5 22-20-54-42z"/>
+ <path d="M130 80q65 25 88 95l-20 25-65-58z"/>
+ <path d="M-25 225h245l28 22H-35z"/>
+</g>
+<!-- digital globe -->
+<g transform="translate(1510 280)">
+ <circle r="250" fill="url(#globe)"/>
+ <circle r="190" fill="none" stroke="#38d7b7" stroke-width="3" opacity=".75" filter="url(#glow)"/>
+ <ellipse rx="190" ry="76" fill="none" stroke="#40d9bd" stroke-width="2" opacity=".75" transform="rotate(-28)"/>
+ <ellipse rx="190" ry="76" fill="none" stroke="#40d9bd" stroke-width="2" opacity=".6" transform="rotate(42)"/>
+ <ellipse rx="76" ry="190" fill="none" stroke="#40d9bd" stroke-width="2" opacity=".55" transform="rotate(25)"/>
+ <path d="M-145-90Q-90-155-30-135L15-100 55-115 110-55 75-5 110 40 55 65 30 125-25 145-60 80-110 55-135 5-170-15Z" fill="#0f7569" opacity=".42" stroke="#64efd0" stroke-width="2"/>
+ <g fill="#9affdf" filter="url(#glow)"><circle cx="-110" cy="-95" r="5"/><circle cx="65" cy="-125" r="5"/><circle cx="150" cy="25" r="5"/><circle cx="-30" cy="150" r="4"/><circle cx="30" cy="10" r="5"/><circle cx="-160" cy="55" r="4"/></g>
+</g>
+<!-- foreground stone ledge -->
+<path d="M0 920Q360 850 670 900T1300 900T1800 875V1000H0Z" fill="#171b17"/>
+<path d="M0 920Q360 850 670 900T1300 900T1800 875" fill="none" stroke="#b58c5c" stroke-width="5" opacity=".45"/>
+<rect width="1800" height="1000" fill="#00110f" opacity=".13"/>
+</svg>
