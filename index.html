@@ -217,6 +217,22 @@ a:focus-visible,button:focus-visible{outline:2px solid #8fffe1;outline-offset:4p
 @media(max-width:1100px){.hero{min-height:820px;aspect-ratio:auto}.hero-center{inset:90px 0 300px}.services-dock{bottom:130px;width:calc(100% - 44px);gap:8px}.service-card{min-height:118px}.partner-strip{width:calc(100% - 90px);bottom:24px}.partner-logos{gap:14px}}
 @media(max-width:760px){.hero{aspect-ratio:auto;min-height:1020px;height:auto;padding-top:70px}.hero-art{background-position:49% center}.hero-center{inset:94px 0 auto;height:370px;padding:12px}.hero-wordmark{width:94vw}.hero-word{font-size:clamp(48px,12vw,76px)}.hero-persian{font-size:32px}.hero-tagline{font-size:16px;letter-spacing:.06em}.hero-category{font-size:9px;letter-spacing:.1em}.scroll-cue{top:48%;bottom:auto}.services-dock{bottom:126px;width:calc(100% - 28px);grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.service-card{min-height:106px;padding:9px 5px;clip-path:none}.service-card:last-child{grid-column:1/-1;min-height:92px}.service-icon{height:34px;font-size:31px}.service-card strong{font-size:12px}.service-card small{font-size:10px}.partner-strip{bottom:20px;width:calc(100% - 28px)}.partner-title{font-size:10px;margin-bottom:8px}.partner-logos{gap:8px;font-size:10px;flex-wrap:wrap}.partner-logos i{height:18px}.partner-google{font-size:15px}}
 @media(max-width:430px){.hero{min-height:1060px}.services-dock{bottom:140px}.partner-strip{bottom:18px}.partner-logos{gap:7px}.partner-logos i{display:none}}
+
+/* VEHRAZ approved homepage reference: desktop visual alignment */
+@media (min-width:761px){
+  .header{position:absolute;inset:0 0 auto;background:transparent;border:0;backdrop-filter:none}
+  .nav{height:126px;min-height:126px}
+  .brand,.navlinks,.navtools{opacity:0}
+  .hero{height:auto;min-height:0;aspect-ratio:1672/941;padding:0;max-height:none;overflow:hidden;background:#020b0b}
+  .hero-art{inset:0;background-image:url("assets/vehraz-home-reference.webp.png");background-position:center;background-size:100% 100%;filter:none}
+  .hero-art>*{display:none!important}
+  .hero-shade,.hero:before,.hero:after{display:none!important}
+  .hero-center,.services-dock,.partner-strip{opacity:0;pointer-events:auto}
+  .hero-center{inset:0}
+  .services-dock{bottom:0}
+  .partner-strip{bottom:0}
+}
+
 </style>
 </head>
 <body>
