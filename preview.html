@@ -326,3 +326,25 @@ if(hero&&heroArt&&heroWordmark&&!reduce&&window.matchMedia("(hover:hover) and (p
 if("IntersectionObserver"in window){const links=[...nav.querySelectorAll('a[href^="#"]')];const sections=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);const active=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-25% 0px -65% 0px"});sections.forEach(s=>active.observe(s))}
 </script>
 </body></html>
+
+/* VEHRAZ rendering correction: restore the scene behind live interface layers */
+.hero{isolation:isolate;position:relative;background:#041311}
+.hero-art{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  z-index:0!important;
+  inset:0!important;
+  background-image:linear-gradient(90deg,rgba(1,10,9,.04),rgba(1,10,9,.02) 52%,rgba(1,10,9,.08)),url("assets/vehraz-approved-home-hero.svg")!important;
+  background-position:center 52%!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  filter:saturate(1.08) contrast(1.04);
+}
+.hero-shade{z-index:1!important;pointer-events:none}
+.hero-center{z-index:2!important}
+.scroll-cue{z-index:3!important}
+.services-dock{z-index:4!important}
+.partner-strip{z-index:5!important}
+.header{z-index:20!important}
+.brand-symbol{display:block!important;visibility:visible!important;opacity:1!important;object-fit:contain!important}
