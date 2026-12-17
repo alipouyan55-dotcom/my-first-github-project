@@ -234,6 +234,35 @@ a:focus-visible,button:focus-visible{outline:2px solid #8fffe1;outline-offset:4p
   .partner-strip{bottom:0}
 }
 
+
+/* VEHRAZ functional overlay pass: real navigation, hero copy, service links and ecosystem */
+@media (min-width:761px){
+  .header{position:absolute;inset:0 0 auto;z-index:20;height:88px;background:rgba(2,12,11,.94);border-bottom:1px solid rgba(83,241,207,.35);backdrop-filter:blur(14px)}
+  .nav{height:88px;min-height:88px}
+  .brand,.navlinks,.navtools{opacity:1;visibility:visible}
+  .brand{width:205px}
+  .brand img{width:62px;height:68px;object-fit:contain}
+  .brand-type{display:flex}
+  .hero-center{opacity:1;visibility:visible;pointer-events:auto;inset:15% 0 auto;height:auto;min-height:300px;z-index:3}
+  .hero-wordmark{width:min(720px,70vw);padding:22px 34px 26px;border:1px solid rgba(80,230,195,.25);border-radius:24px;background:rgba(2,13,12,.88);backdrop-filter:blur(16px);box-shadow:0 20px 70px rgba(0,0,0,.42)}
+  .hero-word{font-size:clamp(54px,6.2vw,92px)}
+  .hero-persian{font-size:clamp(28px,2.7vw,42px)}
+  .hero-tagline{font-size:clamp(16px,1.7vw,24px)}
+  .hero-category{font-size:11px;letter-spacing:.24em}
+  .hero-cta{margin-top:18px}
+  .scroll-cue{opacity:1;visibility:visible;bottom:25%;z-index:4}
+  .services-dock{opacity:1;visibility:visible;pointer-events:auto;bottom:13.5%;width:min(1460px,calc(100% - 90px));gap:13px;z-index:6}
+  .service-card{min-height:130px;background:rgba(2,20,18,.96);backdrop-filter:blur(16px);border-radius:12px}
+  .service-icon{font-size:36px}
+  .service-card strong{font-size:15px}
+  .service-card small{font-size:11px}
+  .partner-strip{opacity:1;visibility:visible;pointer-events:auto;bottom:1.5%;width:min(1120px,calc(100% - 140px));padding:10px 24px 8px;border:1px solid rgba(80,230,195,.2);border-radius:12px;background:rgba(2,12,11,.94);backdrop-filter:blur(12px);z-index:7}
+}
+@media (max-width:760px){
+  .brand,.navlinks,.navtools{opacity:1;visibility:visible}
+  .hero-center,.services-dock,.partner-strip{opacity:1;visibility:visible;pointer-events:auto}
+}
+
 </style>
 </head>
 <body>
