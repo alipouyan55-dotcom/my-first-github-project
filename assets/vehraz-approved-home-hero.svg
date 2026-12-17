@@ -21,9 +21,16 @@
 <g opacity=".95">
  <path d="M600 710V560h42v150m16 0V500h54v210m18 0V585h38v125m16 0V460h60v250m18 0V535h46v175m16 0V420h62v290m18 0V520h50v190m18 0V575h42v135m16 0V485h64v225m20 0V555h42v155m18 0V440h58v270m20 0V520h48v190m20 0V590h38v120" fill="url(#glass)" stroke="#2aa48f" stroke-opacity=".48" stroke-width="2"/>
  <path d="M600 560h42v150h-42zm58-60h54v210h-54zm92 85h38v125h-38zm54-125h60v250h-60zm78 75h46v175h-46zm62-115h62v290h-62zm80 100h50v190h-50zm68 55h42v135h-42zm58-90h64v225h-64zm84 70h42v155h-42zm60-115h58v270h-58zm78 80h48v190h-48zm68 70h38v120h-38z" fill="url(#windows)" opacity=".55"/>
- <path d="M1230 420l-10 290m-6-290h12m-6-35v35" stroke="#52d9bb" stroke-width="4" filter="url(#glow)"/>
- <g transform="translate(1230 418)" stroke="#77e9d0" stroke-width="3" fill="none" filter="url(#glow)">
-  <path d="M0 0V-28M-10 -28H10L15 -40H-15Z"/><path d="M-15 -40Q-28 -52 -20 -67Q0 -88 20 -67Q28 -52 15 -40Z" fill="#14584f" fill-opacity=".72"/><path d="M-8 -68V-85H8V-68M0 -85V-108"/>
+ <!-- Recognizable Milad Tower silhouette: tapered shaft, multi-level crown and antenna -->
+ <g transform="translate(1230 420)" filter="url(#glow)">
+  <path d="M-12 290L-6 66L-13 52L-17 39L-14 27L-8 19L8 19L14 27L17 39L13 52L6 66L12 290Z" fill="url(#glass)" stroke="#63e8ca" stroke-width="2.5"/>
+  <path d="M-8 64L-4 53L-10 43L-11 34L-7 25M8 64L4 53L10 43L11 34L7 25" fill="none" stroke="#b3ffea" stroke-width="2" opacity=".8"/>
+  <path d="M-16 39H16M-14 50H14M-9 27H9" stroke="#b3ffea" stroke-width="2" opacity=".9"/>
+  <path d="M-5 20V-42M5 20V-42M0 -42V-92" fill="none" stroke="#9affdf" stroke-width="3"/>
+  <path d="M-5 -42H5L8 -53H-8Z" fill="#17675c" stroke="#9affdf" stroke-width="2"/>
+  <path d="M-7 -4H7M-8 5H8M-8 14H8" stroke="#d0fff0" stroke-width="2" opacity=".85"/>
+  <path d="M-5 -92H5M0 -105V-92" stroke="#c1ffed" stroke-width="2.5"/>
+  <circle cx="0" cy="-106" r="3" fill="#d9fff3"/>
  </g>
 </g>
 <!-- bridge and water -->
