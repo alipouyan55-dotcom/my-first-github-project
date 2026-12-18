@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" fill="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#031312"/><stop offset=".48" stop-color="#0b302d"/><stop offset=".76" stop-color="#173a36"/><stop offset="1" stop-color="#071715"/></linearGradient>
+ <radialGradient id="horizon"><stop stop-color="#c88a56" stop-opacity=".7"/><stop offset=".38" stop-color="#4c8b78" stop-opacity=".24"/><stop offset="1" stop-color="#071715" stop-opacity="0"/></radialGradient>
+ <linearGradient id="stone" x2="1" y2="1"><stop stop-color="#c39b68"/><stop offset=".35" stop-color="#72583d"/><stop offset=".72" stop-color="#332d26"/><stop offset="1" stop-color="#171d1a"/></linearGradient>
+ <linearGradient id="stoneLight" x2="1" y2="1"><stop stop-color="#e4c28d"/><stop offset=".5" stop-color="#9d7951"/><stop offset="1" stop-color="#493d2d"/></linearGradient>
+ <linearGradient id="city" x2="0" y2="1"><stop stop-color="#315f58"/><stop offset="1" stop-color="#091a19"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#75c7b1" stop-opacity=".7"/><stop offset="1" stop-color="#123a36" stop-opacity=".3"/></linearGradient>
+ <radialGradient id="globe"><stop stop-color="#8fffe7" stop-opacity=".36"/><stop offset=".65" stop-color="#1bbaa5" stop-opacity=".12"/><stop offset="1" stop-color="#0a4b49" stop-opacity=".04"/></radialGradient>
+ <linearGradient id="scarf" x2="1" y2="1"><stop stop-color="#176f65"/><stop offset=".5" stop-color="#073b3a"/><stop offset="1" stop-color="#021c20"/></linearGradient>
+ <linearGradient id="shirt" x2="1" y2="1"><stop stop-color="#e4d7bf"/><stop offset="1" stop-color="#7d897e"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="35"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="16"/><feOffset dy="16"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="windows" width="22" height="28" patternUnits="userSpaceOnUse"><path d="M5 6h7v11H5z" fill="#9be5d2" opacity=".34"/><path d="M15 6h3v11h-3z" fill="#d9b27b" opacity=".28"/></pattern>
+</defs>
+<!-- atmospheric sky -->
+<rect width="1536" height="1024" fill="url(#sky)"/>
+<ellipse cx="870" cy="535" rx="620" ry="260" fill="url(#horizon)" filter="url(#blur)"/>
+<path d="M0 370Q230 290 430 360T840 335T1536 300V0H0Z" fill="#02100f" opacity=".28"/>
+<path d="M0 450Q250 405 470 440T900 415T1536 390" stroke="#6cae9c" stroke-opacity=".12" stroke-width="2"/>
+<!-- distant mountains -->
+<path d="M360 660 510 500 575 560 705 420 815 565 900 470 1035 610 1170 520 1320 650Z" fill="#142c2b"/>
+<path d="m510 500 65 60 130-140 55 74-56-34-52 28-76 9-37 45Z" fill="#8b9b8a" opacity=".25"/>
+<path d="M350 680 520 575 620 640 765 520 900 645 1050 545 1190 660 1370 590 1536 680V850H350Z" fill="#0b2220"/>
+<!-- ancient Persian terrace, left -->
+<g filter="url(#shadow)">
+ <path d="M0 1024V240l90-50 80 38v-80l82-40 90 44v872Z" fill="url(#stone)"/>
+ <path d="M0 235 95 182l82 41 82-47 83 42v42l-84-36-80 43-82-38-96 48Z" fill="url(#stoneLight)"/>
+ <path d="M22 290h270v25H22zM18 790h320v25H18z" fill="#d4b17c" opacity=".5"/>
+ <path d="M40 315h42v450H40zM100 315h34v450h-34zM158 315h42v450h-42zM220 315h34v450h-34zM278 315h42v450h-42z" fill="#493b2c"/>
+ <path d="M34 300h55l-7 20H40zM94 300h48l-7 20H99zM152 300h55l-7 20h-42zM214 300h48l-7 20h-34zM272 300h55l-7 20h-42z" fill="#d6b47f"/>
+ <path d="M45 325h30v420H45zM105 325h24v420h-24zM163 325h32v420h-32zM225 325h24v420h-24zM283 325h30v420h-30z" fill="url(#stoneLight)" opacity=".8"/>
+ <!-- carved relief band -->
+ <path d="M0 660h340v122H0z" fill="#9b7952" opacity=".82"/>
+ <g stroke="#e0c18c" stroke-opacity=".5" stroke-width="4" fill="none">
+  <path d="M0 680h340M0 765h340M20 690l28 64 28-64 28 64 28-64 28 64 28-64 28 64 28-64 28 64 28-64 28 64"/>
+  <path d="M15 705h18v38H15zM75 705h18v38H75zM135 705h18v38h-18zM195 705h18v38h-18zM255 705h18v38h-18z"/>
+ </g>
+ <path d="M0 0h40v1024H0z" fill="#0a1715" opacity=".5"/>
+</g>
+<!-- city skyline -->
+<g opacity=".96">
+ <path d="M430 760V650h55v-74h46v184h38V620h66v-92h54v232h42V600h70v-90h48v250h46V650h50v-90h70v200h42V610h64v-78h55v228h56V620h66v-96h56v236h52V640h65v384H430Z" fill="url(#city)"/>
+ <path d="M430 760V650h55v-74h46v184h38V620h66v-92h54v232h42V600h70v-90h48v250h46V650h50v-90h70v200h42V610h64v-78h55v228h56V620h66v-96h56v236h52V640h65v384H430Z" fill="url(#windows)" opacity=".65"/>
+ <g stroke="#b3dfc9" stroke-opacity=".18" stroke-width="3"><path d="M540 600v160M638 550v210M750 520v240M875 570v190M1000 570v190M1110 545v215M1240 540v220M1370 555v205"/></g>
+</g>
+<!-- landmark tower -->
+<g filter="url(#glow)">
+ <path d="M1025 1024 1044 570l-17-40 24-34 25 34-17 40 20 454Z" fill="#b9c9ad" opacity=".88"/>
+ <path d="m1041 590 20-52 20 52-12 30h-16Z" fill="#e1c28e"/>
+ <path d="M1045 570h33M1040 590h43M1042 610h39" stroke="#f4d5a1" stroke-width="4" opacity=".7"/>
+ <path d="M1062 494V305" stroke="#d6e5d7" stroke-width="4" opacity=".65"/>
+ <ellipse cx="1062" cy="493" rx="29" ry="9" fill="#e5c48f" opacity=".6"/>
+</g>
+<!-- luminous globe -->
+<g>
+ <circle cx="1320" cy="360" r="205" fill="url(#globe)" stroke="#4ce5cf" stroke-opacity=".38" stroke-width="2"/>
+ <ellipse cx="1320" cy="360" rx="205" ry="75" stroke="#4ce5cf" stroke-opacity=".5" stroke-width="2"/>
+ <ellipse cx="1320" cy="360" rx="95" ry="205" stroke="#4ce5cf" stroke-opacity=".34" stroke-width="2"/>
+ <ellipse cx="1320" cy="360" rx="155" ry="205" stroke="#4ce5cf" stroke-opacity=".22" stroke-width="1.5" transform="rotate(35 1320 360)"/>
+ <ellipse cx="1320" cy="360" rx="155" ry="205" stroke="#4ce5cf" stroke-opacity=".22" stroke-width="1.5" transform="rotate(-35 1320 360)"/>
+ <path d="M1180 300q45-80 105-45l30 28-24 34-45 8-20 54-45-18-20-61ZM1325 230l58 22 32 48-40 27-25-20-30-48ZM1270 390l40-20 45 30-10 56-55 38-42-42Z" fill="#52d8c0" fill-opacity=".19" stroke="#7cf5df" stroke-opacity=".45"/>
+ <g fill="#a5ffeb" filter="url(#glow)"><circle cx="1195" cy="292" r="4"/><circle cx="1268" cy="235" r="3"/><circle cx="1378" cy="276" r="4"/><circle cx="1434" cy="360" r="3"/><circle cx="1310" cy="415" r="4"/><circle cx="1242" cy="470" r="3"/><circle cx="1400" cy="470" r="3"/></g>
+ <path d="M1120 215q210-130 410 0M1135 520q180 105 360-10" stroke="#59e8d1" stroke-opacity=".4" stroke-width="2"/>
+</g>
+<!-- terrace foreground -->
+<path d="M0 860Q410 810 790 870T1536 830V1024H0Z" fill="#101c19"/>
+<path d="M0 875Q440 825 790 885T1536 845" stroke="#c49a68" stroke-opacity=".45" stroke-width="5"/>
+<path d="M0 930Q420 885 780 940T1536 900" stroke="#7e8d7b" stroke-opacity=".28" stroke-width="3"/>
+<!-- seated explorer silhouette -->
+<g filter="url(#shadow)">
+ <path d="M390 1018q-35-140 12-270 28-82 92-111 58-26 113 12 58 40 61 116l-8 252Z" fill="url(#scarf)"/>
+ <path d="M480 653q-22-75 15-132 31-47 85-41 57 7 76 60 14 40-3 85-18 46-61 61-61 21-112-33Z" fill="#092b2b"/>
+ <path d="M558 512q39-29 78 4 22 19 24 54-18-17-34-21-26 32-76 40-31 5-54-9 12-44 62-68Z" fill="#061a1c"/>
+ <path d="M560 575q34 11 67-8 16 24 6 54-9 29-34 39-30-15-39-85Z" fill="#b68b6b"/>
+ <path d="M490 684q69 32 139-9 34 52 25 115l-27 228H442l-12-200q-3-83 60-134Z" fill="url(#shirt)"/>
+ <path d="M475 684q-70 66-88 182l-12 153h90l48-218Z" fill="url(#scarf)"/>
+ <path d="M600 760q74 35 108 103l-12 76-68-15-65-94Z" fill="#092b2b"/>
+ <path d="M463 967q82-30 160 5l-9 52H430Z" fill="#061619"/>
+ <path d="M610 954q65-22 111 25l-5 45H585Z" fill="#07191b"/>
+</g>
+<!-- laptop on terrace -->
+<g filter="url(#shadow)">
+ <path d="M670 850l190-8 80 120-218 7Z" fill="#182c2a" stroke="#9bb7a7" stroke-opacity=".5" stroke-width="3"/>
+ <path d="M670 850l190-8-10 104-125 2Z" fill="#243d39" stroke="#a8d7c7" stroke-opacity=".5" stroke-width="2"/>
+ <path d="M686 859l163-7-8 82-145 1Z" fill="#071b1c"/>
+ <path d="M710 875h115M710 885h90M710 895h103" stroke="#4bd8bb" stroke-opacity=".35" stroke-width="2"/>
+</g>
+<!-- vignette and atmospheric grain -->
+<rect width="1536" height="1024" fill="url(#sky)" opacity=".08"/>
+<path d="M0 0h1536v1024H0Z" fill="#020b0b" opacity=".18"/>
+<rect width="1536" height="1024" fill="none" stroke="#071310" stroke-width="80" opacity=".45"/>
+</svg>
