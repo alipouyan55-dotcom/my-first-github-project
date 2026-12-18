@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - vehraz-site-final-clean
+      - vehraz-home-rebuild-2026-12-18
   workflow_dispatch:
 
 permissions:
@@ -32,34 +33,40 @@ jobs:
           path: main-site
           persist-credentials: false
 
-      - name: Checkout VEHRAZ preview
+      - name: Checkout current VEHRAZ preview branch
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
-          ref: vehraz-site-final-clean
+          ref: ${{ github.ref_name }}
           path: preview-source
           persist-credentials: false
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
 
-      - name: Validate website sources
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: preview-source/package.json
+
+      - name: Build current VEHRAZ preview
+        working-directory: preview-source
+        run: |
+          npm install
+          npm run build
+
+      - name: Validate and assemble Pages artifact
         shell: bash
         run: |
           set -euo pipefail
           test -s main-site/index.html
           test -d main-site/assets
-          test -s preview-source/index.html
-          test -d preview-source/assets
-
-      - name: Prepare production site and isolated preview
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p public/assets public/preview/assets
+          test -s preview-source/dist/index.html
+          mkdir -p public/assets public/preview
           cp main-site/index.html public/index.html
           cp -R main-site/assets/. public/assets/
-          cp preview-source/index.html public/preview/index.html
-          cp -R preview-source/assets/. public/preview/assets/
+          cp -R preview-source/dist/. public/preview/
           touch public/.nojekyll
           touch public/preview/.nojekyll
 
