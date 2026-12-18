@@ -2,6 +2,12 @@
 
 VEHRAZ is an independent AI and technology studio focused on professional media, strategic content, AI-assisted creative production, and practical digital workflows.
 
+## Foundational content rule
+
+**We do not create content merely to attract attention. We create content that deserves the audience's attention.**
+
+All public VEHRAZ content must follow the [VEHRAZ Content Governance & Innovation Charter](docs/VEHRAZ-Content-Governance-Charter-v1.0.md). This is the foundational editorial standard for research, education, news, analysis, creative production, source attribution, quality review, and publication approval.
+
 ## Websites
 
 - **Live website:** https://alipouyan55-dotcom.github.io/my-first-github-project/
@@ -13,6 +19,7 @@ The website is bilingual (Persian and English) and is being developed as the pub
 
 - `index.html` — the production website entry point.
 - `assets/` — public website images, identity assets, icons, and styles.
+- `docs/VEHRAZ-Content-Governance-Charter-v1.0.md` — foundational content and innovation rules.
 - `.github/workflows/vehraz-preview.yml` — the GitHub Pages deployment workflow.
 
 ## Deployment model
@@ -41,6 +48,12 @@ VEHRAZ project work must remain separate from confidential materials belonging t
 # وهراز | استودیوی هوش مصنوعی و فناوری
 
 وهراز یک استودیوی مستقل هوش مصنوعی و فناوری است که بر تولید رسانه حرفه‌ای، محتوای راهبردی، تولید خلاقانه با کمک هوش مصنوعی و گردش‌کارهای دیجیتال کاربردی تمرکز دارد.
+
+## قانون بنیادین تولید محتوا
+
+**ما صرفاً برای جلب توجه محتوا تولید نمی‌کنیم؛ محتوایی تولید می‌کنیم که ارزش توجه مخاطب را داشته باشد.**
+
+تمام محتوای عمومی وهراز باید از [منشور حاکمیت محتوا و نوآوری VEHRAZ](docs/VEHRAZ-Content-Governance-Charter-v1.0.md) پیروی کند. این سند، مرجع پایه برای رصد منابع، آموزش، اخبار، تحلیل، خلاقیت، ذکر منبع، کنترل کیفیت و تأیید انتشار است.
 
 ## وب‌سایت‌ها
 
