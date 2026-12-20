@@ -20,11 +20,11 @@ The website is bilingual (Persian and English) and is being developed as the pub
 GitHub Actions publishes a single Pages artifact containing two separately sourced paths:
 
 - The production website at the root is built from the `main` branch.
-- The preview website at `/preview/` is built from `vehraz-site-final-clean`.
+- The preview website at `/preview/` is built from the branch that triggered the workflow. The currently configured preview-capable branches are `vehraz-site-final-clean` and `vehraz-integrated-preview-2026-12-20`.
 
-The workflow copies only each site's `index.html` and `assets/` directory into the public artifact. Repository metadata and unrelated root files are not included in the published site.
+The workflow copies only each selected site's `index.html` and `assets/` directory into the public artifact. Repository metadata and unrelated root files are not included in the published site.
 
-Changes pushed to either deployment branch trigger a Pages deployment. The workflow can also be started manually from GitHub Actions.
+Pushes to the configured deployment branches trigger a Pages deployment. The workflow can also be started manually from GitHub Actions. A deployment is not considered verified until its workflow run succeeds and the rendered site is checked.
 
 ## Current prototype status
 
