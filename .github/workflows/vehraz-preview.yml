@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - vehraz-site-final-clean
+      - vehraz-integrated-preview-2026-12-20
   workflow_dispatch:
 
 permissions:
@@ -35,7 +36,7 @@ jobs:
       - name: Checkout VEHRAZ preview
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
-          ref: vehraz-site-final-clean
+          ref: ${{ github.ref_name }}
           path: preview-source
           persist-credentials: false
 
