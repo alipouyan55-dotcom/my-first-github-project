@@ -6,6 +6,7 @@ on:
       - main
       - vehraz-site-final-clean
       - vehraz-integrated-preview-2026-12-20
+      - fix/preview-css-placement-2026-12-20
   workflow_dispatch:
 
 permissions:
